@@ -1,0 +1,95 @@
+{
+  "redesignV2": {
+    "date": "2026-12-01",
+    "reason": "Client asked for a premium editorial redesign following a reference site; v1 read like a slide deck.",
+    "changes": [
+      "Full-bleed cinematic hero via the reusable HeroMedia (poster | video | scroll-video | sequence), centre-aligned copy, floating tags, cinematic overlays",
+      "Hero flows into a dark intro (asymmetric) with a stats row and a Magic UI Marquee client rail",
+      "Pinned scenes removed; all scroll effects run with native scroll",
+      "Aceternity StickyScroll removed (file deleted); services became a visual panel plus an interactive list",
+      "Portfolio became editorial mixed-size compositions; results became one editorial block (SRM, Snehalayaa strike, Truliv)",
+      "Industries, reasons and testimonials merged into one section"
+    ],
+    "lighthouse": {
+      "mobile": { "performance": 76, "accessibility": 100, "bestPractices": 100, "seo": 100, "lcpMs": 2335, "cls": 0.002, "tbtMs": 814 },
+      "desktop": { "performance": 98, "accessibility": 100, "bestPractices": 100, "seo": 100, "lcpMs": 524, "cls": 0.034, "tbtMs": 104 }
+    },
+    "checked": "1440x900 and 390x844 section by section; no horizontal overflow at 390",
+    "note": "The motion-studio plan was not re-submitted for v2; it uses the same selected libraries plus Magic UI Marquee."
+  },
+  "phase2": {
+    "date": "2026-12-01",
+    "changes": [
+      "New Higgsfield hero film: 16:9 desktop and 9:16 mobile, start/end-locked seedance_2_5 videos, converted to WebP scroll sequences",
+      "Hero pinned via CSS sticky (400vh desktop, 320vh mobile); progress from GSAP ScrollTrigger (scrub 0.7) via useScrollScrub, lazy-loaded on first intent or idle",
+      "Scroll beats: headline → 01 Your base → 02 The extra → 03 Our slice → 'Your loaf. Our slice.' + CTA; progress rail; camera scale 1.1→1",
+      "HeroMedia desktop/mobile layers switch by CSS breakpoint (correct pre-rendered layout); <picture> posters; per-breakpoint preloads",
+      "Hero h1 uses LandWords (starts at opacity 0.3, blurred) so the pre-rendered headline paints before JS"
+    ],
+    "lighthouse": {
+      "mobile": { "performance": 79, "lcpMs": 2313, "cls": 0.003, "tbtMs": 722 },
+      "desktop": { "performance": 100, "accessibility": 100, "bestPractices": 100, "seo": 100, "lcpMs": 518, "cls": 0.004, "tbtMs": 74 }
+    },
+    "checked": "1440x900 and 390x844 at scroll progress 0, 0.26, 0.52, 0.76, 0.97; no horizontal overflow"
+  },
+  "v2_1": {
+    "date": "2026-12-01",
+    "changes": [
+      "Added the client-supplied GlyphMoundVoiceInput (src/components/ui/glyph-mound-voice-input.tsx) to the Truliv case study; fixed the word-split regex that broke in the paste",
+      "Added shadcn colour tokens (background, foreground, muted-foreground) that the component's utility classes need",
+      "All headings (Heading helper + hero h1) now use the same word-landing reveal as the voice input: opacity 0.3→1, blur 7px→0, 90 ms per word",
+      "Removed @animate-ui/react (TypingText replaced by the voice demo)"
+    ],
+    "lighthouse": {
+      "mobile": { "performance": 77, "accessibility": 100, "bestPractices": 100, "seo": 100, "lcpMs": 2301, "tbtMs": 767 },
+      "desktop": { "performance": 99, "accessibility": 100, "bestPractices": 100, "seo": 100, "lcpMs": 559, "cls": 0.034 }
+    }
+  },
+  "date": "2026-12-01",
+  "build": {
+    "command": "npm run build",
+    "result": "pass",
+    "steps": ["tsc -b", "vite build", "vite build --ssr src/entry-server.tsx", "node scripts/prerender.mjs"],
+    "initialJsGzipKB": 143,
+    "belowFoldChunkGzipKB": 69
+  },
+  "installations": [
+    { "recipeId": "reactbits-text-animations-masked-heading", "command": "npx shadcn@latest add https://reactbits.dev/r/MaskedHeading-TS-TW.json", "result": "created src/components/MaskedHeading.tsx" },
+    { "recipeId": "reactbits-animations-fade-content", "command": "npx shadcn@latest add https://reactbits.dev/r/FadeContent-TS-TW.json", "result": "created src/components/FadeContent.tsx" },
+    { "recipeId": "magicui-docs-components-text-animate", "command": "npx shadcn@latest add https://magicui.design/r/text-animate.json", "result": "created src/components/ui/text-animate.tsx" },
+    { "recipeId": "motion-primitives-scroll-progress", "command": "npx shadcn@latest add https://motion-primitives.com/c/scroll-progress.json", "result": "created src/components/ui/scroll-progress.tsx (type-only imports + removed obsolete layoutEffect option for motion 14)" },
+    { "recipeId": "aceternity-components-sticky-scroll-reveal", "command": "npx shadcn@latest add https://ui.aceternity.com/registry/sticky-scroll-reveal.json", "result": "created src/components/ui/sticky-scroll-reveal.tsx (customised: page-scroll target, brand colours, button items)" },
+    { "recipeId": "animate-ui-typing-text", "command": "npm install @animate-ui/react@^2.2.1", "result": "@animate-ui/react@2.4.6, export TypingText/TypingTextCursor from @animate-ui/react/primitives/texts/typing" }
+  ],
+  "observed": [
+    { "selector": "header .progress", "viewport": "1440x900, 375x812", "trigger": "scroll", "before": "scaleX≈0 at top", "after": "bar width follows page progress", "status": "verified" },
+    { "selector": "#mobile-menu a", "viewport": "375x812", "trigger": "Menu click / Esc", "before": "closed", "after": "full-screen black menu, links rise in sequence, Esc closes", "status": "verified" },
+    { "selector": "#hero h1", "viewport": "1440x900, 375x812", "trigger": "mount", "before": "lines masked", "after": "lines risen, 'the extra.' in orange", "status": "verified" },
+    { "selector": "#hero .panel", "viewport": "1440x900, 375x812", "trigger": "scroll", "before": "plain loaf (frame 0)", "after": "4 orange slices + lifted slice, pull-back, 'Your loaf. Our slice.'", "status": "verified incl. reverse scroll" },
+    { "selector": "#model svg", "viewport": "1440x900, 375x812", "trigger": "scroll", "before": "empty axes", "after": "bars, baseline, extra, separated slice, fee + retained labels; steps highlight in phase", "status": "verified" },
+    { "selector": "#leak .scene", "viewport": "1440x900, 375x812", "trigger": "scroll", "before": "calm reception", "after": "crack + paper drift, 4 problems, 'Ringing ≠ revenue.' fills frame", "status": "verified" },
+    { "selector": "#capabilities li", "viewport": "1440x900 (sticky), 375x812 (accordion)", "trigger": "scroll / click", "before": "stage 01 active", "after": "stage 03 active, funnel path drawn to Follow-up", "status": "verified" },
+    { "selector": "#work .track", "viewport": "1440x900 (horizontal), 375x812 (vertical)", "trigger": "scroll", "before": "panel 01", "after": "panel 03–04, index + progress bar update, images clip-reveal", "status": "verified (fixed IntersectionObserver on clipped node)" },
+    { "selector": "#results .srm-number, #results .strike", "viewport": "1440x900, 375x812", "trigger": "enter", "before": "glyphs masked / strike scaleX 0", "after": "number risen, −7° orange strike drawn", "status": "verified" },
+    { "selector": "#results .truliv-chat", "viewport": "1440x900", "trigger": "enter", "before": "empty reply", "after": "reply typed, 'Visit booked' chip", "status": "verified" },
+    { "selector": "#industries figure", "viewport": "1440x900 (hover list), 375x812 (accordion)", "trigger": "hover/focus/click", "before": "sector 01", "after": "clip swap to selected sector", "status": "verified on initial state; swap logic exercised via accordion" },
+    { "selector": "#manifesto video", "viewport": "1440x900", "trigger": "enter", "before": "poster close-up", "after": "plays once to wide gallery shot, plaques + headline", "status": "verified" },
+    { "selector": ".reasons li, .stat-row > *", "viewport": "1440x900", "trigger": "enter", "before": "hidden", "after": "row stagger", "status": "verified" },
+    { "selector": "footer .display", "viewport": "1440x900, 768x1024", "trigger": "enter", "before": "masked", "after": "'Paid on growth.' risen", "status": "verified" }
+  ],
+  "quality": {
+    "lighthouse": {
+      "mobile": { "performance": 79, "accessibility": 100, "bestPractices": 100, "seo": 100, "lcpMs": 2247, "cls": 0, "tbtMs": 726, "fcpMs": 1872 },
+      "desktop": { "performance": 100, "accessibility": 100, "bestPractices": 100, "seo": 100, "lcpMs": 478, "cls": 0, "tbtMs": 75, "fcpMs": 438 },
+      "note": "Lighthouse 12, simulated throttling, local vite preview (no CDN/compression)."
+    },
+    "horizontalOverflow": "none at 375, 768, 1024, 1440, 1920",
+    "consoleErrors": 0
+  },
+  "notVerified": [
+    "prefers-reduced-motion path (code paths in place; the browser pane cannot emulate the media feature)",
+    "real-device INP (TBT 726 ms under 4x CPU throttle suggests mid-range Android needs a field check)",
+    "360, 390, 430, 1280 widths individually (375/768/1024/1440/1920 checked)",
+    "Form submission to a live backend (no endpoint configured; mailto fallback)"
+  ]
+}

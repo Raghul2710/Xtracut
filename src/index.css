@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------
+   Xtracut brand tokens — Brand Book V1 (Oct 2026), pages 10–14
+   --------------------------------------------------------------- */
+@theme {
+  --color-white: #ffffff;
+  --color-paper: #f6f5f1;
+  --color-ink: #000000;
+  --color-cobalt: #1e40ff;
+  --color-orange: #ff5a1f;
+
+  --color-rule: #dedcd5;
+  --color-context: #bdbdbd;
+  --color-label: #5c5c5c;
+  --color-body: #3a3a3a;
+
+  /* tints: charts and states only, never whole pages */
+  --color-cobalt-50: #eef3ff;
+  --color-cobalt-200: #bfd0ff;
+  --color-cobalt-400: #6e8dff;
+  --color-cobalt-700: #142c99;
+  --color-cobalt-900: #0b1b3f;
+  --color-orange-50: #fff1ea;
+  --color-orange-200: #ffc4a3;
+  --color-orange-700: #d9480f;
+
+  /* chart colours on black grounds (p27) */
+  --color-series-on-dark: #4f6bff;
+  --color-extra-on-dark: #f2541b;
+
+  /* hero photo ground: the cobalt seamless in the bread frames, sampled from the images */
+  --color-studio: #0147f2;
+  /* shadcn-style tokens used by components/ui (e.g. glyph-mound-voice-input, which re-points them per subtree) */
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-muted-foreground: #8a8a8a;
+
+  /* near-black surfaces for layered dark sections */
+  --color-ink-2: #0b0b0d;
+  --color-ink-3: #141418;
+
+  --font-sans: "Manrope Variable", "Manrope", Arial, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease-out-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root {
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --section-y: clamp(72px, 9vw, 136px);
+  --header-h: 64px;
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: var(--header-h);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection { background: var(--color-cobalt); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- type scale — compact editorial (redesign v2), fluid ---------- */
+@utility t-hero {
+  font-size: clamp(40px, 5.4vw, 80px);
+  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+@utility t-number {
+  font-size: clamp(64px, 8vw, 120px);
+  line-height: 0.92;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+@utility t-display {
+  font-size: clamp(34px, 3.9vw, 56px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+@utility t-h1 {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+@utility t-h2 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+@utility t-h3 {
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+@utility t-lead {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.55;
+  font-weight: 400;
+}
+@utility t-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility pill {
+  border-radius: 9999px;
+}
+@utility card {
+  border-radius: 20px;
+}
+
+@utility shell {
+  width: 100%;
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  max-width: 1480px;
+}
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* MaskedHeading renders transparent measuring text; keep it selectable/readable for AT */
+.mh-solid img { image-rendering: auto; }
+
+/* hide scrollbar on native rails but keep them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@theme inline {
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+  from {
+    transform: translateX(0);
+    }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+    }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "component-build-contract",
+  "createdAt": "2026-12-01",
+  "motionLevel": 4,
+  "sourceMode": "mixed",
+  "sources": ["reactbits", "magicui", "aceternity", "motion", "animate-ui", "motion-primitives"],
+  "libraryOnly": true,
+  "readyForImplementation": true,
+  "designSignature": "818ced0c4e0a0e6158faab0d7e42512098ef6001ab1065b05e1c9b1673f1c656",
+  "concept": "The Extra Cut: a continuous brand film where every scroll adds a slice to the client's untouched baseline.",
+  "project": { "framework": "react", "language": "typescript", "styling": "tailwind", "newProject": true },
+  "components": [
+    { "recipeId": "motion-primitives-scroll-progress", "file": "src/components/ui/scroll-progress.tsx", "usedIn": "src/sections/Header.tsx", "selector": "header .progress" },
+    { "recipeId": "reactbits-text-animations-masked-heading", "file": "src/components/MaskedHeading.tsx", "usedIn": "src/components/brand/motion.tsx (AnimatedHeading)", "selector": "h2.display, #results .srm-number, #results .strike, footer .display" },
+    { "recipeId": "reactbits-animations-fade-content", "file": "src/components/FadeContent.tsx", "usedIn": "src/components/brand/motion.tsx (Reveal)", "selector": ".stat-row > *, .reasons li, #manifesto video" },
+    { "recipeId": "magicui-docs-components-text-animate", "file": "src/components/ui/text-animate.tsx", "usedIn": "HeroSequence (h1 mask lines), Lead", "selector": "#hero h1, .lead" },
+    { "recipeId": "aceternity-components-sticky-scroll-reveal", "file": "src/components/ui/sticky-scroll-reveal.tsx", "usedIn": "src/sections/Capabilities.tsx", "selector": "#capabilities li" },
+    { "recipeId": "animate-ui-typing-text", "package": "@animate-ui/react@2.4.6", "import": "@animate-ui/react/primitives/texts/typing", "usedIn": "src/sections/Results.tsx", "selector": "#results .truliv-chat" },
+    { "recipeId": "motion-examples-react-scroll-linked", "package": "motion@14", "import": "motion/react useScroll/useTransform", "usedIn": "HeroSequence, ExtraBar, RevenueLeak", "selector": "#hero .panel, #model svg, #leak .scene" },
+    { "recipeId": "motion-examples-react-scroll-horizontal", "package": "motion@14", "import": "motion/react useScroll/useTransform", "usedIn": "src/sections/ProjectShowcase.tsx", "selector": "#work .track" },
+    { "recipeId": "motion-examples-react-animate-presence-modes", "package": "motion@14", "import": "motion/react AnimatePresence", "usedIn": "Industries, Header (MobileMenu), Capabilities, EnquiryForm, ButtonLink", "selector": "#industries figure, #mobile-menu a, a.btn" }
+  ],
+  "deviationsFromClientBrief": [
+    "Brief asked for GSAP ScrollTrigger pinning. Motion Studio's library-only policy rejected a hand-written GSAP pin, so the pinned scenes use Motion useScroll/useTransform with CSS position:sticky (native scroll, no pin-spacer). GSAP ScrollTrigger still runs inside React Bits FadeContent and MaskedHeading.",
+    "Hero h1 uses Magic UI TextAnimate with mask variants (two colours in one line) instead of MaskedHeading, which fills with a single colour."
+  ]
+}
