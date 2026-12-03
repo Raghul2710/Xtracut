@@ -107,6 +107,7 @@ export function HeroMedia({
                 {active && !showPosterOnly && (mode === 'video' || mode === 'scroll-video') && src.video && (
                   <HeroVideo src={src} scrub={mode === 'scroll-video' ? progress : undefined} objectPosition={objectPosition} label={label} />
                 )}
+                {src.fit === 'field' && <FieldEdges color={src.fieldColor ?? '#1630d9'} />}
               </div>
             </motion.div>
           </div>
@@ -118,11 +119,11 @@ export function HeroMedia({
 
 const posterOf = (s: HeroMediaSource, reduced: boolean) => (reduced ? (s.reducedPoster ?? s.poster) : s.poster)
 
-// 'field': the asset sits in a box (height/top as % of the hero), centred, all edges fading into fieldColor
+// 'field': the asset sits in a box (height/top as % of the hero), centred, all edges fading into fieldColor.
+// The fade is painted with fieldColor gradients over the box, not a CSS mask: a mask over a live <canvas>
+// inside a scaled layer is re-composited on every frame and mobile Safari/Chrome can flash it black mid-scroll.
 function boxStyleFor(src: HeroMediaSource): CSSProperties {
   if ((src.fit ?? 'cover') !== 'field') return { position: 'absolute', inset: 0 }
-  const mask =
-    'linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 82%, transparent 100%)'
   return {
     position: 'absolute',
     left: '50%',
@@ -130,12 +131,26 @@ function boxStyleFor(src: HeroMediaSource): CSSProperties {
     height: `${src.fieldHeight ?? 118}%`,
     aspectRatio: `${src.width} / ${src.height}`,
     translate: '-50% 0',
-    maskImage: mask,
-    WebkitMaskImage: mask,
-    maskComposite: 'intersect',
-    WebkitMaskComposite: 'source-in',
   }
 }
+
+function FieldEdges({ color }: { color: string }) {
+  const edge = (dir: string, size: string, pos: CSSProperties) => (
+    <span aria-hidden className="pointer-events-none absolute" style={{ ...pos, ...size_(dir, size), background: `linear-gradient(${dir}, ${color}, ${hexA(color, 0)})` }} />
+  )
+  return (
+    <>
+      {edge('to right', '14.5%', { left: -1, top: 0, bottom: 0 })}
+      {edge('to left', '14.5%', { right: -1, top: 0, bottom: 0 })}
+      {edge('to bottom', '6.5%', { top: -1, left: 0, right: 0 })}
+      {edge('to top', '18.5%', { bottom: -1, left: 0, right: 0 })}
+    </>
+  )
+}
+const size_ = (dir: string, size: string): CSSProperties => (dir === 'to right' || dir === 'to left' ? { width: size } : { height: size })
+// transparent version of a #rrggbb colour (keeps the gradient in the same hue, no grey midpoint)
+const hexA = (hex: string, a: number) =>
+  /^#[0-9a-f]{6}$/i.test(hex) ? `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})` : 'transparent'
 
 function HeroVideo({
   src,
