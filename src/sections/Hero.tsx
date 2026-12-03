@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useTransform, type MotionValue } from 'motion/react'
 import { ButtonLink } from '@/components/brand'
+import { AntiMetalButton } from '@/components/ui/anti-metal-button'
 import { HeroMedia, type HeroMediaSource } from '@/components/brand/HeroMedia'
 import { usePrefersReducedMotion } from '@/components/brand/hooks'
 import { useScrollScrub } from '@/components/brand/useScrollScrub'
@@ -124,12 +125,12 @@ export function Hero() {
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.75, ease: EASE }}>
             <p className="t-lead mx-auto mt-5 max-w-[30rem] text-white/80">{hero.sub}</p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href="#model" variant="secondary" arrow={false} className="w-full sm:w-auto">
+              <ButtonLink href="#model" variant="secondary" arrow={false} className="h-11 w-full rounded-xl sm:w-auto">
                 See how it works
               </ButtonLink>
-              <ButtonLink href="#contact" className="w-full sm:w-auto">
+              <AntiMetalButton href="#contact" tone="onDark" className="w-full justify-center sm:w-auto">
                 Let’s talk revenue
-              </ButtonLink>
+              </AntiMetalButton>
             </div>
           </motion.div>
         </motion.div>
@@ -165,7 +166,9 @@ export function Hero() {
               Your loaf. <span className="text-orange">Our slice.</span>
             </p>
             <div className="mt-7 flex justify-center">
-              <ButtonLink href="#contact">Let’s talk revenue</ButtonLink>
+              <AntiMetalButton href="#contact" tone="onDark">
+                Let’s talk revenue
+              </AntiMetalButton>
             </div>
           </motion.div>
         )}

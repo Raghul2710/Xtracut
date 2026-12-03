@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { animate, motion, useInView, useMotionValue, useTransform, type MotionValue } from 'motion/react'
-import { ButtonLink, SectionLabel } from '@/components/brand'
+import { ArrowDown } from 'lucide-react'
+import { SectionLabel } from '@/components/brand'
+import { AntiMetalButton } from '@/components/ui/anti-metal-button'
 import { Heading, Reveal, useIsTablet, usePrefersReducedMotion } from '@/components/brand/motion'
 import { model } from '@/content/site'
 
@@ -42,11 +44,19 @@ export function Model() {
           </Reveal>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ButtonLink href="#contact" variant="dark">
+            <AntiMetalButton href="#contact" tone="onLight">
               Let’s talk revenue
-            </ButtonLink>
-            <a href="#calculator" className="t-label inline-flex min-h-[44px] items-center px-2 text-cobalt underline-offset-4 hover:underline">
+            </AntiMetalButton>
+            <a
+              href="#calculator"
+              onClick={(e) => {
+                e.preventDefault()
+                openCalculator(reduced)
+              }}
+              className="group t-label inline-flex min-h-[44px] items-center gap-2 px-2 text-cobalt underline-offset-4 hover:underline"
+            >
               Try illustrative numbers
+              <ArrowDown className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" strokeWidth={1.75} aria-hidden />
             </a>
           </div>
         </div>
@@ -72,7 +82,7 @@ export function Model() {
           </div>
         </div>
 
-        <div id="calculator" className="col-span-4 md:col-span-8 lg:col-span-12">
+        <div id="calculator" className="col-span-4 scroll-mt-[calc(var(--header-h)+24px)] md:col-span-8 lg:col-span-12">
           <RevenueCalculator />
         </div>
       </div>
@@ -169,6 +179,19 @@ function Chart({ p }: { p: MotionValue<number> }) {
 }
 
 /* ---------------- Illustrative revenue calculator ---------------- */
+
+/** "Try illustrative numbers": open the calculator, glide down to it, flash a cobalt ring, then put focus in the first field. */
+function openCalculator(reduced: boolean) {
+  const wrap = document.getElementById('calculator')
+  const d = wrap?.querySelector('details')
+  if (!wrap || !d) return
+  d.open = true
+  history.replaceState(null, '', '#calculator')
+  wrap.scrollIntoView({ behavior: reduced ? ('instant' as ScrollBehavior) : 'smooth', block: 'start' })
+  d.classList.add('ring-2', 'ring-cobalt')
+  window.setTimeout(() => d.classList.remove('ring-2', 'ring-cobalt'), 1600)
+  window.setTimeout(() => d.querySelector('input')?.focus({ preventScroll: true }), reduced ? 0 : 700)
+}
 const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })
 
 function RevenueCalculator() {
@@ -178,9 +201,20 @@ function RevenueCalculator() {
   const fee = Math.round((extra * pct) / 100)
   const keep = extra - fee
   const ids = { base: useId(), extra: useId(), pct: useId() }
+  const ref = useRef<HTMLDetailsElement>(null)
+
+  // a deep link or any other link to #calculator opens it too
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash === '#calculator' && ref.current) ref.current.open = true
+    }
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
 
   return (
-    <details className="card group border border-rule bg-white">
+    <details ref={ref} className="card group border border-rule bg-white transition-shadow duration-500">
       <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 px-6 py-4 md:px-8 [&::-webkit-details-marker]:hidden">
         <span className="t-h3">Try it with illustrative numbers</span>
         <span aria-hidden className="grid size-9 place-items-center rounded-full border border-rule text-[18px] transition-transform group-open:rotate-45">
@@ -219,7 +253,7 @@ function NumberField({ id, label, value, onChange }: { id: string; label: string
       <label htmlFor={id} className="t-label text-label">
         {label}
       </label>
-      <div className="mt-2 flex items-center border-b border-ink/40 focus-within:border-cobalt">
+      <div className="mt-2 flex items-center border-b border-ink/40 transition-[border-color,box-shadow] duration-200 focus-within:border-cobalt focus-within:shadow-[0_1px_0_0_var(--color-cobalt)]">
         <span className="pr-2 text-[20px] font-semibold text-label">₹</span>
         <input
           id={id}
@@ -229,7 +263,7 @@ function NumberField({ id, label, value, onChange }: { id: string; label: string
             const n = Number(e.target.value.replace(/[^\d]/g, ''))
             onChange(Number.isFinite(n) ? Math.min(n, 1e11) : 0)
           }}
-          className="min-h-[48px] w-full bg-transparent text-[22px] font-semibold tracking-[-0.02em] outline-none"
+          className="no-focus-ring min-h-[48px] w-full bg-transparent text-[22px] font-semibold tracking-[-0.02em] caret-cobalt outline-none"
         />
       </div>
     </div>

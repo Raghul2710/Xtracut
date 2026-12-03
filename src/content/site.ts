@@ -351,6 +351,16 @@ export const results = {
       { label: 'Ramapuram', value: 39 },
     ],
     barsSource: 'SRM IST · 2024 → 2026 · 2026 closure reports',
+    // PeakChart: only the two reported totals, no in-between points
+    peak: {
+      status: 'Ramapuram + Trichy',
+      title: 'Paid applications · 2026',
+      value: 10088,
+      caption: 'Up from 7,107 in 2024',
+      data: [7107, 10088],
+      labels: ['2024', '2026'],
+      source: '7,107 → 10,088 · Source: 2026 closure reports',
+    },
     photo: null as string | null, // approved SRM campus photograph pending
   },
   snehalayaa: {
@@ -375,7 +385,17 @@ export const results = {
       outcome: 'Visit booked · added to CRM',
       label: 'Illustrative flow · not a client transcript',
     },
+    channels: ['Chat AI', 'Voice AI', 'CRM'],
   },
+} as const
+
+/* Voice AI CTA band (after Results): the Truliv voice demo as its own section */
+export const voiceCta = {
+  label: 'Voice AI · try it',
+  headline: 'Ringing ≠ revenue. Answering does.',
+  lead: 'Calls answered every time, so nothing rings out and nothing goes next door. Tap the mic to hear a spoken enquiry become a booked visit.',
+  cta: 'Put Voice AI on your calls',
+  secondary: 'See the Truliv result',
 } as const
 
 export type Sector = {
@@ -418,6 +438,14 @@ export const why = {
     'One team, one dashboard, one number.',
     'Your assets stay in your stack.',
     '15 years of multi-cycle proof.',
+  ],
+  // the same five reasons as cards: short title + one supporting line (BB p4–p5 wording)
+  cards: [
+    { title: 'Locked baselines', line: 'In writing, from your own numbers, before we start.' },
+    { title: 'Base fee at cost', line: 'Our upside lives in the success fee, not the retainer.' },
+    { title: 'One team, one number', line: 'One dashboard from first click to collected revenue.' },
+    { title: 'Your stack, your assets', line: 'Accounts, data and code stay in your name.' },
+    { title: '15 years of proof', line: 'Multi-cycle results since 2011, across sectors.' },
   ],
   // WEB home testimonials (published on xtracut.com)
   testimonials: [

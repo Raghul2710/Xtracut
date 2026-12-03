@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ScrollProgress } from '@/components/ui/scroll-progress'
-import { ButtonLink, Logo } from '@/components/brand'
+import { Logo } from '@/components/brand'
+import { AntiMetalButton } from '@/components/ui/anti-metal-button'
 import { contact, nav } from '@/content/site'
 import { cn } from '@/lib/utils'
 
@@ -63,9 +64,9 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2 justify-self-end">
-            <ButtonLink href="#contact" variant={solid ? 'primary' : 'inverse'} arrow={false} className="hidden min-h-[38px] px-4 md:inline-flex">
+            <AntiMetalButton href="#contact" tone="onDark" size="sm" className="hidden md:inline-flex">
               Let’s talk revenue
-            </ButtonLink>
+            </AntiMetalButton>
             <button
               type="button"
               className="t-label inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/25 px-4 lg:hidden"

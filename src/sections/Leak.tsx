@@ -79,7 +79,7 @@ export function Leak() {
               <span className="t-h3 max-w-[16ch] text-white/85">{leak.fix.text}</span>
             </p>
             <SourceLine className="text-white/55">{leak.fix.source}</SourceLine>
-            <ButtonLink href="#capabilities" variant="secondary" className="mt-6">
+            <ButtonLink href="#stages" variant="secondary" className="mt-6">
               How we plug it
             </ButtonLink>
           </div>

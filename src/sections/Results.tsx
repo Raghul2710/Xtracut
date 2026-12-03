@@ -1,16 +1,15 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import GlyphMoundVoiceInput from '@/components/ui/glyph-mound-voice-input'
-import { SectionLabel, SourceLine } from '@/components/brand'
-import { cn } from '@/lib/utils'
-import { AnimatedHeading, Heading, Reveal, usePrefersReducedMotion } from '@/components/brand/motion'
+import { PeakChart } from '@/components/ui/peak-chart'
+import { ButtonLink, SectionLabel, SourceLine } from '@/components/brand'
+import { AnimatedHeading, Heading, Reveal } from '@/components/brand/motion'
 import { results } from '@/content/site'
 
 const EASE = [0.2, 0.7, 0.2, 1] as const
 
 export function Results() {
   return (
-    <section id="results" data-theme="light" aria-labelledby="results-title" className="section-y bg-paper text-ink">
+    <section id="results" data-theme="light" aria-labelledby="results-title" className="section-y overflow-x-clip bg-paper text-ink">
       <div className="shell">
         <div className="grid grid-cols-4 items-end gap-x-5 gap-y-6 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-10">
           <div className="col-span-4 md:col-span-8 lg:col-span-7">
@@ -34,13 +33,14 @@ export function Results() {
   )
 }
 
-/* SRM IST — Move 03 slot: when an approved campus photo is supplied (results.srm.photo) it fills the number */
+/* SRM IST — Move 03 slot: when an approved campus photo is supplied (results.srm.photo) it fills the number.
+   Left: the claim and the campus bars. Right: the PeakChart drawing the two reported totals (2024 → 2026). */
 function SRM() {
   const s = results.srm
   return (
     <Reveal className="lg:col-span-12">
-      <article aria-labelledby="srm-line" className="card grid gap-10 bg-ink p-6 text-white md:p-10 lg:grid-cols-12 lg:gap-8 lg:p-12">
-        <div className="lg:col-span-7">
+      <article aria-labelledby="srm-line" className="card grid gap-12 bg-ink p-6 text-white md:p-10 lg:grid-cols-12 lg:gap-8 lg:p-12">
+        <div className="flex flex-col lg:col-span-7">
           <SectionLabel className="text-cobalt-200">{s.kicker}</SectionLabel>
           <div className="srm-number mt-5 max-w-[640px]">
             {s.photo ? (
@@ -54,30 +54,80 @@ function SRM() {
           </Heading>
           <SourceLine className="text-white/55">{s.data}</SourceLine>
           <p className="t-label mt-2 text-white/55">{s.note}</p>
+
+          <div className="mt-12 max-w-[560px] lg:mt-auto lg:pt-12">
+            <p className="t-label text-white/55">Growth in paid applications</p>
+            <motion.ul className="mt-5 space-y-4" initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.6 }}>
+              {s.bars.map((b, i) => (
+                <li key={b.label} className="grid grid-cols-[8.5rem_1fr] items-center gap-4">
+                  <span className="text-[14px] text-white/80">{b.label}</span>
+                  <span className="flex items-center gap-3">
+                    <motion.span
+                      className="block h-6 origin-left rounded-full"
+                      style={{ width: `${(b.value / 53) * 78}%`, background: 'extra' in b && b.extra ? '#FFFFFF' : '#4F6BFF' }}
+                      variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1 } }}
+                      transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease: EASE }}
+                    />
+                    <span className="text-[16px] font-semibold">+{b.value}%</span>
+                  </span>
+                </li>
+              ))}
+            </motion.ul>
+            <SourceLine className="text-white/55">{s.barsSource}</SourceLine>
+          </div>
         </div>
 
-        <div className="flex flex-col justify-end lg:col-span-5">
-          <p className="t-label text-white/55">Growth in paid applications</p>
-          <motion.ul className="mt-5 space-y-4" initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.6 }}>
-            {s.bars.map((b, i) => (
-              <li key={b.label} className="grid grid-cols-[8.5rem_1fr] items-center gap-4">
-                <span className="text-[14px] text-white/80">{b.label}</span>
-                <span className="flex items-center gap-3">
-                  <motion.span
-                    className="block h-6 origin-left rounded-full"
-                    style={{ width: `${(b.value / 53) * 78}%`, background: 'extra' in b && b.extra ? '#FFFFFF' : '#4F6BFF' }}
-                    variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1 } }}
-                    transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease: EASE }}
-                  />
-                  <span className="text-[16px] font-semibold">+{b.value}%</span>
-                </span>
-              </li>
-            ))}
-          </motion.ul>
-          <SourceLine className="text-white/55">{s.barsSource}</SourceLine>
-        </div>
+        <SrmPeak />
       </article>
     </Reveal>
+  )
+}
+
+/* The glowing peak card, sized to its column (max 400px) and re-measured on resize */
+function SrmPeak() {
+  const p = results.srm.peak
+  const ref = useRef<HTMLElement>(null)
+  const [width, setWidth] = useState(0)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const fit = () => setWidth(Math.max(240, Math.min(400, Math.floor(el.clientWidth / 8) * 8)))
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  return (
+    <figure ref={ref} className="flex flex-col items-center justify-center lg:col-span-5">
+      <span className="sr-only">
+        Chart: paid applications at SRM IST rose from {p.data[0].toLocaleString('en-IN')} in {p.labels[0]} to {p.value.toLocaleString('en-IN')} in {p.labels[1]}.
+      </span>
+      <div aria-hidden style={{ minHeight: width ? undefined : 360 }}>
+        {width > 0 && (
+          <PeakChart
+            width={width}
+            accent="#1E40FF"
+            data={[...p.data]}
+            labels={[...p.labels]}
+            value={p.value}
+            valueSuffix=""
+            title={p.title}
+            caption={p.caption}
+            updatedText={p.status}
+            trend="up"
+            trendColor="#FF5A1F"
+            snap
+            periods={[]}
+            formatValue={(v) => `${Math.round(v).toLocaleString('en-IN')} paid`}
+            font="var(--font-sans)"
+          />
+        )}
+      </div>
+      <figcaption className="w-full max-w-[400px]">
+        <SourceLine className="text-center text-white/55">{p.source}</SourceLine>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -114,58 +164,29 @@ function Snehalayaa() {
   )
 }
 
-/* Truliv — enquiry → AI response → conversion */
+/* Truliv — the result; the live Voice AI demo now has its own band right below (sections/VoiceCta.tsx) */
 function Truliv() {
   const t = results.truliv
-  const reduced = usePrefersReducedMotion()
-  const [booked, setBooked] = useState(false)
   return (
     <Reveal className="lg:col-span-6" delay={0.1}>
       <article aria-labelledby="truliv-line" className="card flex h-full flex-col bg-cobalt p-6 text-white md:p-10">
-        <SectionLabel className="text-white/80">{t.kicker}</SectionLabel>
-        <div className="mt-8 flex flex-wrap items-baseline gap-x-4">
-          <p className="t-number">{t.number}</p>
-          <Heading as="h3" id="truliv-line" className="t-h3 max-w-[18ch]">
-            {t.line}
-          </Heading>
-        </div>
-
-        {/* Voice AI demo: a spoken enquiry is captured, transcribed, then booked */}
-        <div className="truliv-chat mt-8">
-          <ol className="t-label flex flex-wrap gap-x-4 gap-y-1 text-white/80" aria-label="How the Voice AI handles an enquiry">
-            {t.demo.steps.map((s, i) => (
-              <li key={s} className={cn('transition-colors duration-300', i === 2 && booked ? 'text-white' : '')}>
-                {String(i + 1).padStart(2, '0')} · {s}
-              </li>
-            ))}
-          </ol>
-          <GlyphMoundVoiceInput
-            variant="glyph"
-            phrase={t.demo.voice}
-            placeholder="Tap the mic and ask about a room"
-            listeningLabel="Listening…"
-            height={196}
-            className="mt-3 overflow-hidden rounded-2xl"
-            onTranscript={() => setBooked(true)}
-          />
-          <p className="mt-3 flex min-h-[44px] flex-wrap items-center gap-3">
-            <motion.span
-              className="t-label inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5"
-              initial={false}
-              animate={{ opacity: booked || reduced ? 1 : 0.8 }}
-              transition={{ duration: 0.4 }}
-            >
-              <span aria-hidden className="size-1.5 rounded-full bg-white" />
-              {booked || reduced ? t.demo.outcome : 'Waiting for the enquiry…'}
-            </motion.span>
-            <span className="sr-only" aria-live="polite">
-              {booked ? `Transcribed: ${t.demo.voice} ${t.demo.outcome}` : ''}
-            </span>
-          </p>
-        </div>
-        <p className="t-label mt-3 text-white/70">{t.demo.label}</p>
-        <div className="mt-auto pt-6">
-          <SourceLine className="text-white/80">{t.source}</SourceLine>
+        <SectionLabel className="text-white/85">{t.kicker}</SectionLabel>
+        <p className="t-number mt-8">{t.number}</p>
+        <Heading as="h3" id="truliv-line" className="t-h2 mt-5 max-w-[18ch]">
+          {t.line}
+        </Heading>
+        <ul aria-label="On one funnel" className="mt-6 flex flex-wrap gap-2">
+          {t.channels.map((ch) => (
+            <li key={ch} className="t-label rounded-full border border-white/35 px-3 py-1.5 text-white/90">
+              {ch}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto pt-8">
+          <ButtonLink href="#voice-ai" variant="inverse" className="h-11 rounded-xl text-cobalt">
+            Try the Voice AI demo
+          </ButtonLink>
+          <SourceLine className="text-white/85">{t.source}</SourceLine>
         </div>
       </article>
     </Reveal>

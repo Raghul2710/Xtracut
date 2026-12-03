@@ -2,6 +2,7 @@ import { useId, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { ButtonLink, SectionLabel } from '@/components/brand'
+import { AntiMetalButton } from '@/components/ui/anti-metal-button'
 import { Heading } from '@/components/brand/motion'
 import { contact, sectors } from '@/content/site'
 import { cn } from '@/lib/utils'
@@ -51,8 +52,10 @@ export function EnquiryForm() {
             For established, revenue-generating businesses. Tell us where enquiries come from today and we will start with your own numbers.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-            <ButtonLink href="#enquiry">Talk to our team</ButtonLink>
-            <ButtonLink href="#model" variant="secondary" arrow={false}>
+            <AntiMetalButton href="#enquiry" tone="onDark">
+              Talk to our team
+            </AntiMetalButton>
+            <ButtonLink href="#model" variant="secondary" arrow={false} className="h-11 rounded-xl">
               Explore the model
             </ButtonLink>
           </div>
@@ -298,13 +301,9 @@ function Form() {
         ) : (
           <span />
         )}
-        <button
-          type="submit"
-          disabled={status.kind === 'sending'}
-          className="inline-flex min-h-[46px] items-center rounded-full bg-cobalt px-7 font-mono text-[12px] font-medium uppercase tracking-[0.07em] transition-colors hover:bg-cobalt-700 disabled:opacity-60"
-        >
+        <AntiMetalButton type="submit" tone="onDark" disabled={status.kind === 'sending'} className="disabled:opacity-60">
           {step < 2 ? 'Next' : status.kind === 'sending' ? 'Sending…' : ENDPOINT ? 'Send enquiry' : 'Send via email'}
-        </button>
+        </AntiMetalButton>
       </div>
 
       <div aria-live="polite" className="mt-6 text-[14px]">

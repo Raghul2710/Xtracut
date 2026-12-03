@@ -10,32 +10,17 @@ export function Accountability() {
   const s = sectors[sector]
 
   return (
-    <section id="industries" data-theme="light" aria-labelledby="why-title" className="section-y bg-paper text-ink">
+    <section id="industries" data-theme="light" aria-labelledby="ind-title" className="section-y bg-paper text-ink">
       <div className="shell grid grid-cols-4 gap-x-5 gap-y-12 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-10">
-        {/* reasons */}
-        <div className="col-span-4 md:col-span-8 lg:col-span-5">
-          <SectionLabel className="text-label">Why Xtracut</SectionLabel>
-          <Heading id="why-title" className="t-display mt-5 max-w-[14ch]">
-            Opinions welcome. Baselines required.
-          </Heading>
-          <p className="t-lead mt-5 max-w-[28rem] text-body">For owner-led businesses where every sale starts as an enquiry.</p>
-        </div>
-        <Reveal stagger={0.07} className="reasons col-span-4 border-t border-ink/15 md:col-span-8 lg:col-span-6 lg:col-start-7">
-          {why.reasons.map((r, i) => (
-            <div key={r} className="flex items-baseline gap-5 border-b border-ink/15 py-5">
-              <span className="t-label w-6 shrink-0 text-label">{String(i + 1).padStart(2, '0')}</span>
-              <p className="t-h2">{r}</p>
-            </div>
-          ))}
-        </Reveal>
+        {/* the five reasons now live in the Reasons deck (sections/Reasons.tsx) just above */}
 
         {/* sectors */}
-        <div className="col-span-4 mt-6 md:col-span-8 lg:col-span-12 lg:mt-10">
+        <div className="col-span-4 md:col-span-8 lg:col-span-12">
           <div className="card bg-white p-6 md:p-10">
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-5">
                 <SectionLabel className="text-label">Industries we highlight, not limit to</SectionLabel>
-                <Heading as="h3" className="t-h1 mt-4 max-w-[16ch]">
+                <Heading as="h2" id="ind-title" className="t-h1 mt-4 max-w-[16ch]">
                   Every sale starts as an enquiry.
                 </Heading>
                 <AnimatePresence mode="wait" initial={false}>
