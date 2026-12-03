@@ -105,7 +105,7 @@ function ProjectCard({ p, i, imageX, focus }: { p: Project; i: number; imageX?: 
           <span className="tabular-nums text-white">{String(i + 1).padStart(2, '0')}</span> · {short(p)}
         </p>
         {p.site ? (
-          <a href={p.site} target="_blank" rel="noopener noreferrer" className="t-label text-right text-white/60 underline-offset-4 hover:text-white hover:underline">
+          <a href={p.site} target="_blank" rel="noopener noreferrer" className="t-label -my-3 py-3 text-right text-white/60 underline-offset-4 hover:text-white hover:underline">
             Visit site<span className="sr-only"> of {p.client} (opens in a new tab)</span>
           </a>
         ) : (

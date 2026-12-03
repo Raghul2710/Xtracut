@@ -63,7 +63,7 @@ export function EnquiryForm() {
             <div>
               <dt className="t-label text-context">Call</dt>
               <dd className="mt-1 text-[18px] font-bold">
-                <a href={contact.phoneHref} className="underline-offset-4 hover:underline">
+                <a href={contact.phoneHref} className="-my-2.5 inline-block py-2.5 underline-offset-4 hover:underline">
                   {contact.phoneDisplay}
                 </a>
               </dd>
@@ -71,7 +71,7 @@ export function EnquiryForm() {
             <div>
               <dt className="t-label text-context">Email</dt>
               <dd className="mt-1 text-[18px] font-bold">
-                <a href={`mailto:${contact.email}`} className="underline-offset-4 hover:underline">
+                <a href={`mailto:${contact.email}`} className="-my-2.5 inline-block py-2.5 underline-offset-4 hover:underline">
                   {contact.email}
                 </a>
               </dd>

@@ -43,7 +43,8 @@ export function Header() {
           solid ? 'h-[56px] border-b border-white/10 bg-ink' : 'h-[var(--header-h)] border-b border-transparent bg-transparent',
         )}
       >
-        <div className="shell grid h-full grid-cols-[1fr_auto_1fr] items-center gap-6">
+        {/* below lg the centre nav is display:none, so a 3-column grid would drop the Menu button into the middle column */}
+        <div className="shell grid h-full grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
           <a href="#top" aria-label="Xtracut, back to top" className="-m-2 justify-self-start p-2">
             <Logo tone="dark" className="w-[104px] min-w-[96px] md:w-[112px]" />
           </a>

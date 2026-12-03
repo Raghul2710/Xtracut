@@ -15,16 +15,16 @@ const CARDS: DealCard[] = capabilities.map((c) => ({
     <div className="h-full w-full bg-[var(--deal-bg,#F6F5F1)] text-[var(--deal-ink,#000000)] [container-type:size]">
       <div className="flex h-full flex-col justify-between p-[6cqw]">
         <div className="flex items-start justify-between gap-[4cqw]">
-          <span className="font-mono text-[2.6cqw] font-medium uppercase tracking-[0.08em] text-[var(--deal-mute,#5C5C5C)]">
+          <span className="shrink-0 whitespace-nowrap font-mono text-[max(10px,2.6cqw)] font-medium uppercase tracking-[0.08em] text-[var(--deal-mute,#5C5C5C)]">
             Stage {c.stageNo} / 04
           </span>
-          <span className="text-right font-mono text-[2.4cqw] uppercase tracking-[0.06em] text-[var(--deal-mute,#5C5C5C)]">
+          <span className="text-right font-mono text-[max(9.5px,2.4cqw)] uppercase tracking-[0.06em] text-[var(--deal-mute,#5C5C5C)]">
             {c.services.map((s) => s.name).join(' · ')}
           </span>
         </div>
         <div>
           <span className="block text-[8.5cqw] font-semibold leading-none tracking-[-0.04em]">{c.stage}</span>
-          <span className="mt-[2.5cqw] block max-w-[78%] text-[3.4cqw] leading-[1.35] text-[var(--deal-mute,#3A3A3A)]">{c.body}</span>
+          <span className="mt-[2.5cqw] block max-w-[86%] text-[max(12.5px,3.4cqw)] sm:max-w-[78%] leading-[1.35] text-[var(--deal-mute,#3A3A3A)]">{c.body}</span>
         </div>
       </div>
     </div>

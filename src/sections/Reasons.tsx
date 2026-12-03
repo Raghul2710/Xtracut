@@ -15,7 +15,7 @@ const STEPS: Step[] = ITEMS.map((s, i) => ({
   content: (
     <div className="h-full w-full bg-[var(--step-bg,#F6F5F1)] text-[var(--step-ink,#000000)] [container-type:size]">
       <div className="flex h-full flex-col px-[8cqw] pb-[8cqw] pt-[11cqw]">
-        <span className="font-mono text-[3.6cqw] uppercase tracking-[0.08em] text-[var(--step-mute,#5C5C5C)]">Why Xtracut</span>
+        <span className="font-mono text-[max(10.5px,3.6cqw)] uppercase tracking-[0.08em] text-[var(--step-mute,#5C5C5C)]">Why Xtracut</span>
         <span className="mt-[3cqw] text-[30cqw] font-light leading-[0.78] tracking-[-0.07em] text-[var(--step-accent,#1E40FF)]">
           {String(i + 1).padStart(2, '0')}
         </span>
