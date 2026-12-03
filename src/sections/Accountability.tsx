@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { BrandIcon, SectionLabel } from '@/components/brand'
-import { Heading, Reveal, usePrefersReducedMotion } from '@/components/brand/motion'
+import { Heading, usePrefersReducedMotion } from '@/components/brand/motion'
 import { BorderBeam } from '@/components/ui/border-beam'
-import { sectors, why } from '@/content/site'
+import { sectors } from '@/content/site'
 import { cn } from '@/lib/utils'
 
 const STEP = 4200 // ms each industry stays up before the list steps on
@@ -143,26 +143,7 @@ export function Accountability() {
           </div>
         </div>
 
-        {/* testimonials (published on xtracut.com) */}
-        <Reveal stagger={0.1} className="col-span-4 grid gap-5 md:col-span-8 md:grid-cols-2 lg:col-span-12">
-          {why.testimonials.map((t) => (
-            <figure key={t.name} className="card flex flex-col justify-between gap-8 border border-rule p-6 md:p-8">
-              <blockquote className="t-h3 font-medium text-ink">“{t.quote}”</blockquote>
-              <figcaption className="flex items-center gap-3">
-                <span aria-hidden className="grid size-10 place-items-center rounded-full bg-ink text-[13px] font-semibold text-white">
-                  {t.name
-                    .split(' ')
-                    .map((n) => n[0])
-                    .join('')}
-                </span>
-                <span>
-                  <span className="block text-[15px] font-semibold">{t.name}</span>
-                  <span className="t-label block text-label">{t.role}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </Reveal>
+        {/* the two published testimonials moved to Client stories (sections/Stories.tsx), after Selected work */}
       </div>
     </section>
   )

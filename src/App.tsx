@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { MotionConfig } from 'motion/react'
 import { Header } from '@/sections/Header'
 import { Hero } from '@/sections/Hero'
-import { Intro } from '@/sections/Intro'
+import { Clients, Intro } from '@/sections/Intro'
+import { Overview } from '@/sections/Overview'
 
 const loadBelowFold = () => import('@/sections/BelowFold')
 const BelowFold = lazy(loadBelowFold)
@@ -43,7 +44,9 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Clients />
         <Intro />
+        <Overview />
         {ready ? (
           <Suspense fallback={<Placeholder />}>
             <BelowFold />

@@ -52,6 +52,14 @@ export const about = {
   // BB p5 positioning statement
   positioning:
     'For owner-led businesses where every sale starts as an enquiry, Xtracut is the revenue partner that owns the funnel from first click to collected revenue. Unlike agencies that bill for activity, we lock a baseline from your own numbers and earn above it.',
+  // Overview scene (sections/Overview.tsx): the positioning above in one plain belief line. Built only from BB p5 and p7
+  overview: 'We believe growth should be paid for, not promised. So we lock your baseline, own the whole funnel, and earn only on the extra we add.',
+  // the three steps under it, one per promise in that line. `phrase` = the words in the line each step lights up
+  overviewSteps: [
+    { n: '01', title: 'Lock your baseline', phrase: 'lock your baseline,', body: 'From your own numbers, in writing, before we start.' }, // BB p7
+    { n: '02', title: 'Own the whole funnel', phrase: 'own the whole funnel,', body: 'Media, web and CRO, CRM, Chat and Voice AI, and reporting: one accountable team.' }, // BB p4
+    { n: '03', title: 'Earn only on the extra', phrase: 'earn only on the extra', body: 'Our success fee is a cut of the extra. Only the extra.' }, // BB p7
+  ],
   stats: [
     { value: '2011', label: 'Founded in Chennai' },
     { value: '~24', label: 'People in one accountable team' },
@@ -479,6 +487,91 @@ export const why = {
     },
   ],
 } as const
+
+/*
+ * Client stories: a scroll stack of testimonial cards after Selected work ("what do your clients say?").
+ * Real: the two quotes published on xtracut.com (quoted exactly) and every stat without `sample` (the reported
+ * results shown in Results, same sources).
+ * SAMPLE: quotes with `sampleQuote` and stats with `sample` are placeholders for layout only. They render in dev
+ * builds and are never rendered in production builds, so they cannot show on the live site. Replace them with approved
+ * client quotes and figures, then remove the flags.
+ */
+export type StoryStat = { value: string; label: string; sample?: boolean }
+export type Story = {
+  id: string
+  pill: string
+  quote: string
+  name: string
+  role: string
+  sampleQuote?: boolean
+  stats: StoryStat[]
+  source?: string
+}
+
+export const stories = {
+  label: 'Client stories',
+  headline: 'Their numbers. Their words.',
+  marquee: 'Paid on growth',
+  items: [
+    {
+      id: 'srm',
+      pill: 'Higher education · SRM IST',
+      quote: 'Every admissions enquiry is now followed through to a paid application.', // SAMPLE
+      name: 'Client name',
+      role: 'Designation, SRM IST',
+      sampleQuote: true,
+      stats: [
+        { value: results.srm.number, label: 'paid applications' },
+        { value: '−44%', label: 'media spend' },
+      ],
+      source: '2024 → 2026 · Source: 2026 closure reports',
+    },
+    {
+      id: 'crowne',
+      pill: 'Hospitality · Crowne Plaza',
+      ...why.testimonials[0],
+      stats: [
+        { value: '70%', label: 'growth in sales', sample: true },
+        { value: '50%', label: 'increase in enrollment ROI', sample: true },
+      ],
+    },
+    {
+      id: 'snehalayaa',
+      pill: 'Premium retail · Snehalayaa Silks',
+      quote: 'We finally see which campaigns bring revenue, not just traffic.', // SAMPLE
+      name: 'Client name',
+      role: 'Designation, Snehalayaa Silks',
+      sampleQuote: true,
+      stats: [
+        { value: '+96%', label: 'online revenue a month' },
+        { value: results.snehalayaa.after, label: 'a month by July' },
+      ],
+      source: results.snehalayaa.source,
+    },
+    {
+      id: 'fleets',
+      pill: 'SportsFleets Ventures Inc.',
+      ...why.testimonials[1],
+      stats: [
+        { value: '70%', label: 'growth in sales', sample: true },
+        { value: '50%', label: 'increase in enrollment ROI', sample: true },
+      ],
+    },
+    {
+      id: 'truliv',
+      pill: 'Co-living · Truliv',
+      quote: 'Enquiries get answered at any hour, and visits get booked.', // SAMPLE
+      name: 'Client name',
+      role: 'Designation, Truliv',
+      sampleQuote: true,
+      stats: [
+        { value: results.truliv.number, label: 'conversions from Chat and Voice AI' },
+        { value: '3', label: 'channels on one funnel' },
+      ],
+      source: results.truliv.source,
+    },
+  ] satisfies Story[],
+}
 
 export const footerLinks = [
   { label: 'About', href: `${LEGACY}/about/` },

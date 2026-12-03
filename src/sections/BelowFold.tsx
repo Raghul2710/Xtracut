@@ -9,13 +9,20 @@ import { VoiceCta } from '@/sections/VoiceCta'
 import { Manifesto } from '@/sections/Manifesto'
 import { Reasons } from '@/sections/Reasons'
 import { Accountability } from '@/sections/Accountability'
+import { Stories } from '@/sections/Stories'
 import { EnquiryForm } from '@/sections/EnquiryForm'
 import { Footer } from '@/sections/Footer'
 
 /**
- * Everything after the hero + intro. Loaded as its own chunk so GSAP and section code stay off the critical path.
- * Ordered by the questions a visitor asks (UX strategy deck, Dec 2026): how do you get paid → why am I losing
- * revenue → prove it → is it for a business like mine → what will you do → show me → why trust you → how do I start.
+ * Everything after the hero, client logos, Who we are and the Overview. Loaded as its own chunk so GSAP and section
+ * code stay off the critical path.
+ * Ordered by the visitor's questions (UX deck, Dec 2026). Above this chunk: what's the deal (Hero) → who works with you
+ * (Clients) → who's behind this (Who we are) → what do you believe (Overview). Then:
+ *   how do you get paid (Model; the Overview ends on "earn only on the extra", and both sit on paper)
+ *   → why am I losing revenue (Leak) → prove it (Results) → is it for a business like mine (Industries)
+ *   → what will you do (Stages, Capabilities) → can you build things (Work) → what do clients say (Client stories)
+ *   → show me it working (Voice AI) → why not just another agency (Manifesto) → why trust you (Reasons)
+ *   → how do I start (Contact).
  */
 export default function BelowFold() {
   // honour a deep link (e.g. /#contact) once the target exists
@@ -35,6 +42,7 @@ export default function BelowFold() {
       <Stages />
       <Services />
       <Work />
+      <Stories />
       <VoiceCta />
       <Manifesto />
       <Reasons />

@@ -277,7 +277,7 @@ function PinnedGallery() {
     <div ref={outer} className="relative" style={{ height: `calc(100svh + ${distance}px)` }}>
       <div
         ref={stage}
-        className="sticky top-0 flex h-[100svh] flex-col overflow-hidden pb-[clamp(16px,3svh,40px)] pt-[calc(var(--header-h)+clamp(20px,4svh,48px))]"
+        className="sticky top-0 flex h-[100svh] flex-col overflow-hidden pb-[clamp(40px,8svh,96px)] pt-[calc(var(--header-h)+clamp(20px,4svh,48px))]"
       >
         {/* heading row */}
         <div className="shell flex items-end justify-between gap-8">

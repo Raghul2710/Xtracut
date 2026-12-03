@@ -1,99 +1,50 @@
-import { ArrowUp } from 'lucide-react'
-import { Logo, SectionLabel } from '@/components/brand'
-import { Heading } from '@/components/brand/motion'
+import HalftoneWordmarkFooter, { type FooterColumn } from '@/components/ui/halftone-wordmark-footer'
+import { Logo } from '@/components/brand'
+import { useMediaQuery } from '@/components/brand/hooks'
 import { contact, footerLinks, legalLinks, nav } from '@/content/site'
 
+/*
+ * Footer: the "xtracut" wordmark printed enormous in halftone dots and cropped by the bottom edge. The dots part
+ * around the pointer and warm to orange; a click sends a ring through the word. Above it: the logo and address, the
+ * link columns (Manrope, sentence case, under small mono titles), then a hairline with the copyright, legal links and Back to top.
+ * Paper ground and ink dots, so it reads as the close of the page after the black contact section.
+ */
+
+const COLUMNS: FooterColumn[] = [
+  { title: 'On this page', links: nav.map((l) => ({ label: l.label, href: l.href })) },
+  { title: 'Xtracut', links: footerLinks.map((l) => ({ label: l.label, href: l.href })) },
+  {
+    title: 'Contact',
+    links: [
+      { label: contact.phoneDisplay, href: contact.phoneHref },
+      { label: contact.email, href: `mailto:${contact.email}` },
+      { label: 'Let’s talk revenue', href: '#contact' },
+    ],
+  },
+]
+
 export function Footer() {
+  // phones: a finer dot grid, so the smaller word keeps its edges
+  const phone = useMediaQuery('(max-width: 720px)')
   return (
-    <footer data-theme="light" className="bg-paper text-ink" aria-labelledby="footer-title">
-      <div className="shell pt-[var(--section-y)]">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <div>
-            <SectionLabel className="text-label">The last word</SectionLabel>
-            <Heading id="footer-title" className="mt-4 text-[clamp(56px,10vw,152px)] font-semibold leading-[0.9] tracking-[-0.05em]">
-              Paid on growth.
-            </Heading>
-          </div>
-          <a href="#top" className="t-label inline-flex min-h-[44px] items-center gap-2 rounded-full border border-ink/20 px-5 transition-colors hover:bg-ink hover:text-white">
-            Back to top <ArrowUp className="size-4" strokeWidth={1.75} aria-hidden />
-          </a>
-        </div>
-
-        <div className="mt-14 grid grid-cols-2 gap-x-8 gap-y-12 border-t border-ink/15 pt-12 md:grid-cols-4 lg:mt-20">
-          <div className="col-span-2 md:col-span-1">
-            <Logo tone="light" className="w-[132px]" />
-            <address className="mt-6 not-italic text-[15px] leading-[1.6] text-body">
-              {contact.address.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
-            </address>
-          </div>
-
-          <nav aria-label="On this page">
-            <p className="t-label text-label">On this page</p>
-            <ul className="mt-4 space-y-1">
-              {nav.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="inline-flex min-h-[36px] items-center text-[15px] font-medium underline-offset-4 hover:underline">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="xtracut.com">
-            <p className="t-label text-label">Xtracut</p>
-            <ul className="mt-4 space-y-1">
-              {footerLinks.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="inline-flex min-h-[36px] items-center text-[15px] font-medium underline-offset-4 hover:underline">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <p className="t-label text-label">Contact</p>
-            <ul className="mt-4 space-y-1">
-              <li>
-                <a href={contact.phoneHref} className="inline-flex min-h-[36px] items-center text-[15px] font-medium underline-offset-4 hover:underline">
-                  {contact.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${contact.email}`} className="inline-flex min-h-[36px] items-center text-[15px] font-medium underline-offset-4 hover:underline">
-                  {contact.email}
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="inline-flex min-h-[36px] items-center text-[15px] font-semibold text-cobalt underline-offset-4 hover:underline">
-                  Let’s talk revenue
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-14 flex flex-col gap-4 border-t border-ink/15 py-8 md:flex-row md:items-center md:justify-between">
-          <p className="t-label text-label">
-            © {new Date().getFullYear()} {contact.company}
-          </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {legalLinks.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="t-label inline-flex min-h-[36px] items-center text-label underline-offset-4 hover:underline">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </footer>
+    <div data-theme="light">
+      <HalftoneWordmarkFooter
+        wordmark="xtracut"
+        label={<Logo tone="light" className="w-[132px]" />}
+        meta={contact.address.join(' ')}
+        columns={COLUMNS}
+        smallPrint={`© ${new Date().getFullYear()} ${contact.company}`}
+        legal={legalLinks.map((l) => ({ label: l.label, href: l.href }))}
+        palette={{ background: '#F6F5F1', ink: '#000000', warm: '#FF5A1F' }}
+        fontFamily="'Manrope Variable', 'Manrope', Arial, sans-serif"
+        fontWeight={800}
+        textFamily="var(--font-sans)"
+        monoFamily="'IBM Plex Mono', ui-monospace, monospace"
+        dotGap={phone ? 4 : 6}
+        // the links set the height; the padding below them is the room the cropped word takes (about 16% of the width)
+        height="auto"
+        className="pb-[calc(16vw+32px)]"
+      />
+    </div>
   )
 }

@@ -6,7 +6,6 @@ import { HeroMedia, type HeroMediaSource } from '@/components/brand/HeroMedia'
 import { usePrefersReducedMotion } from '@/components/brand/hooks'
 import { useScrollScrub } from '@/components/brand/useScrollScrub'
 import { LandWords, WORD_STEP } from '@/components/brand/text'
-import { HERO_CARDS } from '@/components/brand/HeroCards'
 import { hero } from '@/content/site'
 
 const EASE = [0.2, 0.7, 0.2, 1] as const
@@ -61,7 +60,6 @@ export function Hero() {
   const copyO = useTransform(p, [0, 0.1, 0.16], [1, 1, 0])
   const copyY = useTransform(p, [0, 0.16], [0, -40])
   const cueO = useTransform(p, [0, 0.06], [1, 0])
-  const chipsO = useTransform(p, [0, 0.1], [1, 0])
   const endO = useTransform(p, [0.86, 0.93], [0, 1])
   const endY = useTransform(p, [0.86, 0.93], [24, 0])
   const rail = useTransform(p, [0.15, 0.86], [0, 1])
@@ -92,36 +90,7 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_58%,rgba(0,0,0,0.35)_74%,rgba(0,0,0,0.8)_92%,#000_100%)] lg:bg-[linear-gradient(to_bottom,transparent_40%,rgba(0,0,0,0.5)_64%,rgba(0,0,0,0.9)_86%,#000_100%)]" />
         <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[42%] bg-[linear-gradient(to_right,rgba(0,0,0,0.45),transparent)] lg:block" />
 
-        {/* floating tags + their UI cards (desktop, first beat only) */}
-        {!reduced && (
-          <motion.ul aria-hidden style={{ opacity: chipsO }} className="pointer-events-none absolute inset-0 hidden md:block">
-            {hero.chips.slice(0, 4).map((c, i) => {
-              const Card = HERO_CARDS[i]
-              return (
-              <motion.li
-                key={c}
-                className="absolute"
-                // corners only: the centre column (loaf, headline, CTAs) stays clear. Right-side chips are pinned by `right`
-                style={[{ left: '7%', top: '15%' }, { right: '7%', top: '14%' }, { left: '3.5%', top: '50%' }, { right: '3.5%', top: '49%' }][i]}
-                initial={{ opacity: 0, y: 10, scale: 0.85 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ type: 'spring', stiffness: 320, damping: 22, delay: 0.9 + i * 0.12 }}
-              >
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 py-1.5 pl-1.5 pr-3.5 text-[12px] font-medium text-white/90">
-                  <span className="grid size-5 place-items-center rounded-full bg-white">
-                    <span className="size-1.5 rounded-full bg-cobalt" />
-                  </span>
-                  {c}
-                </span>
-                {/* the card hangs under its chip; right-side cards align to the chip's right edge */}
-                <div className={i % 2 === 1 ? 'absolute right-0 top-full mt-3 hidden lg:block' : 'absolute left-0 top-full mt-3 hidden lg:block'}>
-                  <Card delay={1.15 + i * 0.18} side={i % 2 === 1 ? 'right' : 'left'} />
-                </div>
-              </motion.li>
-              )
-            })}
-          </motion.ul>
-        )}
+        {/* the four chips and their UI cards moved to the Overview scene (sections/Overview.tsx), under its line */}
 
         {/* opening copy */}
         <motion.div style={reduced ? undefined : { opacity: copyO, y: copyY }} className="shell absolute inset-x-0 bottom-[9svh] text-center">

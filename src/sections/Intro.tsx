@@ -12,9 +12,21 @@ const AboutOrbit = lazy(() => import('./AboutOrbit'))
 const STATS = about.stats.slice(0, 3)
 const STAT_LABELS = ['Founded in Chennai', 'One accountable team', 'Multi-cycle proof']
 
+/* The client logos, straight after the hero: proof of who already works with us comes first.
+   Pulled up over the hero's last strip: below its closing CTA the hero is plain black, so without this the band
+   opened on an empty strip. Phones have less black under the CTA, so a smaller pull; ~40px stays clear on both. */
+export function Clients() {
+  return (
+    <section data-theme="dark" aria-label="Clients" className="relative -mt-[3svh] bg-ink pt-3 text-white lg:-mt-[7svh]">
+      <ClientRail />
+    </section>
+  )
+}
+
+// "Who we are": straight after the client logos, before the Overview: "who's behind this?" is the visitor's second question (UX deck)
 export function Intro() {
   return (
-    <section id="about" data-theme="dark" aria-labelledby="about-title" className="relative bg-ink pb-16 pt-6 text-white md:pb-20">
+    <section id="about" data-theme="dark" aria-labelledby="about-title" className="relative bg-ink pb-16 pt-16 text-white md:pb-20 md:pt-20">
       <div className="shell grid grid-cols-4 gap-x-5 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-8">
         <div className="col-span-4 md:col-span-8 lg:col-span-4">
           <SectionLabel className="text-white/60">Who we are</SectionLabel>
@@ -49,35 +61,39 @@ export function Intro() {
           </motion.div>
         </div>
       </div>
-
-      {/* client rail: white logos straight on the black, dimmed at rest, full white on hover */}
-      <div className="mt-16 md:mt-20">
-        <p className="shell t-label text-white/60">Trusted by teams at</p>
-        <div className="relative mt-5 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
-          <Marquee pauseOnHover repeat={3} className="[--duration:60s] [--gap:3.5rem]">
-            {about.clients.map((c) => {
-              const { w, h } = logoSize(c.w, c.h)
-              return (
-                <span key={c.name} title={c.name} className="inline-flex h-16 shrink-0 items-center justify-center">
-                  <img
-                    src={c.src}
-                    alt={c.name}
-                    width={w}
-                    height={h}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    style={{ width: w, height: h }}
-                    className="opacity-65 transition-opacity duration-300 hover:opacity-100"
-                  />
-                </span>
-              )
-            })}
-          </Marquee>
-        </div>
-        <p className="shell t-label mt-4 text-white/60">{about.credentials}</p>
-      </div>
     </section>
+  )
+}
+
+function ClientRail() {
+  return (
+    // client rail: white logos straight on the black, dimmed at rest, full white on hover
+    <div>
+      <p className="shell t-label text-white/60">Trusted by teams at</p>
+      <div className="relative mt-5 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+        <Marquee pauseOnHover repeat={3} className="[--duration:60s] [--gap:3.5rem]">
+          {about.clients.map((c) => {
+            const { w, h } = logoSize(c.w, c.h)
+            return (
+              <span key={c.name} title={c.name} className="inline-flex h-16 shrink-0 items-center justify-center">
+                <img
+                  src={c.src}
+                  alt={c.name}
+                  width={w}
+                  height={h}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  style={{ width: w, height: h }}
+                  className="opacity-65 transition-opacity duration-300 hover:opacity-100"
+                />
+              </span>
+            )
+          })}
+        </Marquee>
+      </div>
+      <p className="shell t-label mt-4 text-white/60">{about.credentials}</p>
+    </div>
   )
 }
 
