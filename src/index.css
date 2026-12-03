@@ -59,6 +59,10 @@ html {
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   scroll-padding-top: var(--header-h);
+  /* phones: no sideways panning/zoom-out from stray overflow, and no rubber-band bounce that shows the
+     paper colour above the dark hero (also stops the sideways swipe bounce). clip keeps position: sticky working */
+  overflow-x: clip;
+  overscroll-behavior: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

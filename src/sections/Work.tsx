@@ -326,7 +326,9 @@ function SwipeGallery() {
         <AllProjects />
       </div>
       <ol
-        className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-4 [scrollbar-width:thin]"
+        // `relative` makes the row the containing block for absolutely positioned bits inside the cards (sr-only labels):
+        // without it they escape the row's clipping and widen the page to ~1660px, so phones could pan and zoom sideways
+        className="relative mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-4 [scrollbar-width:thin]"
         aria-label="Projects, swipe sideways"
       >
         {projects.map((p, i) => (
