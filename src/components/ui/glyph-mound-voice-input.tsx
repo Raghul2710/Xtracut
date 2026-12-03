@@ -577,7 +577,7 @@ export default function GlyphMoundVoiceInput({
         {
           width: "100%",
           height,
-          minHeight: 200,
+          minHeight: 160,
           // Always black, whatever the host theme: the tokens are re-pointed for
           // this subtree only, so every bg-/text- class and the canvas follow.
           "--color-background": "#0b0b0b",

@@ -52,8 +52,6 @@ function SRM() {
           <Heading as="h3" id="srm-line" className="t-h1 mt-4 max-w-[18ch]">
             {s.line}
           </Heading>
-          <SourceLine className="text-white/55">{s.data}</SourceLine>
-          <p className="t-label mt-2 text-white/55">{s.note}</p>
 
           <div className="mt-12 max-w-[560px] lg:mt-auto lg:pt-12">
             <p className="t-label text-white/55">Growth in paid applications</p>

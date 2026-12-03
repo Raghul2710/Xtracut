@@ -11,11 +11,15 @@ export function Model() {
   const inView = useInView(card, { amount: 0.45, once: true })
   const reduced = usePrefersReducedMotion()
   const p = useMotionValue(reduced ? 1 : 0)
+  // once the build-up has played, the chart stays alive with ambient loops (not under reduced motion)
+  const [live, setLive] = useState(false)
+  const [hot, setHot] = useState(false)
 
   useEffect(() => {
     if (reduced) return p.set(1)
     if (!inView) return
     const controls = animate(p, 1, { duration: 3.2, ease: [0.45, 0, 0.25, 1] })
+    controls.then(() => setLive(true))
     return () => controls.stop()
   }, [inView, reduced, p])
 
@@ -62,7 +66,20 @@ export function Model() {
         </div>
 
         <div className="col-span-4 md:col-span-8 lg:col-span-7">
-          <div ref={card} className="card relative overflow-hidden bg-ink p-5 text-white md:p-8">
+          <div
+            ref={card}
+            onPointerEnter={() => setHot(true)}
+            onPointerLeave={() => setHot(false)}
+            className="card relative overflow-hidden bg-ink p-5 text-white md:p-8"
+          >
+            {/* soft orange bloom that wakes up behind the extra once the chart is live */}
+            <motion.div
+              aria-hidden
+              className="pointer-events-none absolute left-[30%] top-[18%] size-[46%] rounded-full bg-[#F2541B] blur-[90px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: live && !reduced ? (hot ? 0.22 : [0.08, 0.16, 0.08]) : 0 }}
+              transition={hot ? { duration: 0.4 } : { duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            />
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="t-h3">The extra bar</p>
@@ -71,7 +88,7 @@ export function Model() {
               <span className="t-label rounded-full border border-white/20 px-3 py-1.5 text-white/70">Illustrative</span>
             </div>
             <div className="mt-6">
-              <Chart p={p} />
+              <Chart p={p} live={live && !reduced} hot={hot} />
             </div>
             {/* small screens: annotations as readable HTML instead of tiny SVG text */}
             <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-[13px] md:hidden">
@@ -91,7 +108,7 @@ export function Model() {
 }
 
 /* ---------------- The extra bar (Brand Book p7; on-black colours p27) ---------------- */
-function Chart({ p }: { p: MotionValue<number> }) {
+function Chart({ p, live, hot }: { p: MotionValue<number>; live: boolean; hot: boolean }) {
   const wide = useIsTablet()
   const titleId = useId()
   const descId = useId()
@@ -110,6 +127,9 @@ function Chart({ p }: { p: MotionValue<number> }) {
   const top = 96
   const sliceH = 22
   const label = { className: 'font-mono', fontSize: 13, letterSpacing: '0.06em' }
+  const clipId = useId()
+  const sheenId = useId()
+  const speed = hot ? 0.6 : 1 // hover makes the loops livelier
 
   return (
     <svg viewBox={wide ? '0 0 720 440' : '20 60 430 380'} className="h-auto w-full overflow-visible" role="img" aria-labelledby={`${titleId} ${descId}`}>
@@ -129,21 +149,82 @@ function Chart({ p }: { p: MotionValue<number> }) {
 
       <motion.g style={{ scaleY: extra, transformBox: 'fill-box', transformOrigin: '50% 100%' }}>
         <rect x={260} y={top + sliceH} width={170} height={base - top - sliceH} fill="#F2541B" />
-        <motion.rect
-          x={260}
-          y={top}
-          width={170}
-          height={sliceH - 2}
-          rx={3}
-          fill="#F2541B"
-          style={{ y: sliceY, rotate: sliceR, transformBox: 'fill-box', transformOrigin: '0% 100%' }}
-        />
+        <motion.g
+          animate={live ? { y: hot ? -8 : [0, -5, 0] } : { y: 0 }}
+          transition={live && !hot ? { duration: 3.2 * speed, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4, ease: [0.2, 0.7, 0.2, 1] }}
+        >
+          <motion.rect
+            x={260}
+            y={top}
+            width={170}
+            height={sliceH - 2}
+            rx={3}
+            fill="#F2541B"
+            style={{ y: sliceY, rotate: sliceR, transformBox: 'fill-box', transformOrigin: '0% 100%' }}
+          />
+        </motion.g>
       </motion.g>
+
+      {/* live: a sheen rising through the extra, and sparks drifting up into the slice */}
+      {live && (
+        <g aria-hidden>
+          <defs>
+            <clipPath id={clipId}>
+              <rect x={260} y={top + sliceH} width={170} height={base - top - sliceH} />
+            </clipPath>
+            <linearGradient id={sheenId} x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#fff" stopOpacity="0.32" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <g clipPath={`url(#${clipId})`}>
+            <motion.rect
+              x={260}
+              width={170}
+              height={46}
+              fill={`url(#${sheenId})`}
+              initial={{ y: base }}
+              animate={{ y: [base, top + sliceH - 46] }}
+              transition={{ duration: 2.6 * speed, repeat: Infinity, repeatDelay: 0.8 * speed, ease: 'easeInOut' }}
+            />
+          </g>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <motion.circle
+              key={i}
+              cx={284 + i * 30}
+              r={2.4}
+              fill="#FFB08A"
+              initial={{ cy: top + sliceH + 30, opacity: 0 }}
+              animate={{ cy: [top + sliceH + 30, top - 6], opacity: [0, 1, 0] }}
+              transition={{ duration: 1.8 * speed, repeat: Infinity, delay: i * 0.37, repeatDelay: 0.9 * speed, ease: 'easeOut' }}
+            />
+          ))}
+        </g>
+      )}
       <motion.text x={276} y={top + sliceH + 32} {...label} fontWeight={600} fill="#000" style={{ opacity: extraLabel }}>
         THE EXTRA
       </motion.text>
 
       <motion.line x1={20} x2={455} y1={base} y2={base} stroke="#BDBDBD" strokeWidth={2} strokeDasharray="0" style={{ pathLength: line }} />
+      {/* live: a light pulse travelling along the locked baseline */}
+      {live && (
+        <motion.line
+          aria-hidden
+          x1={20}
+          x2={455}
+          y1={base}
+          y2={base}
+          stroke="#FFFFFF"
+          strokeWidth={3}
+          strokeLinecap="round"
+          strokeDasharray="56 900"
+          initial={{ strokeDashoffset: 56 }}
+          animate={{ strokeDashoffset: -480 }}
+          transition={{ duration: 2.4 * speed, repeat: Infinity, repeatDelay: 1.2 * speed, ease: 'easeInOut' }}
+          style={{ filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.9))' }}
+        />
+      )}
       {wide && (
         <motion.text x={462} y={base + 5} {...label} fill="rgba(255,255,255,0.7)" style={{ opacity: lineLabel }}>
           LOCKED BASELINE
@@ -151,7 +232,14 @@ function Chart({ p }: { p: MotionValue<number> }) {
       )}
 
       <motion.g style={{ opacity: feeLabel, display: wide ? undefined : 'none' }}>
-        <path d={`M446 ${top - 22} h10 v${sliceH} h-10`} fill="none" stroke="#FFFFFF" strokeWidth={2} />
+        <motion.path
+          d={`M446 ${top - 22} h10 v${sliceH} h-10`}
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth={2}
+          animate={live ? { x: hot ? 4 : [0, 3, 0] } : { x: 0 }}
+          transition={live && !hot ? { duration: 3.2 * speed, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }}
+        />
         <text x={466} y={top - 14} fontSize={17} fontWeight={600} fill="#FFFFFF">
           Our fee is a cut of this.
         </text>

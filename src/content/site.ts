@@ -60,8 +60,25 @@ export const about = {
   ],
   // BB p4. Official partner badges are NOT shipped: logo artwork and current publication approval pending.
   credentials: 'Google Premier Partner · Zoho Partner · Sector-agnostic, proof by industry',
-  // WEB home "Notable Clients" (names only; logo files not cleared for reuse)
-  clients: ['SRM Group', 'Apollo Hospitals', 'Crowne Plaza', 'Rohini Silver Screens', 'Rajalakshmi Institutions', 'Acer Electric', 'Leptos Estates'],
+  // client logo rail (files supplied by Xtracut, Dec 2026), all converted to white artwork for the black band. mono = supplied white
+  clients: [
+    { name: "SRM Institute of Science and Technology, Tiruchirappalli", src: '/media/clients/srm-ist-trichy.png', w: 195, h: 96 },
+    { name: "Apollo Hospitals", src: '/media/clients/apollo-hospitals.png', w: 88, h: 96 },
+    { name: "Acer", src: '/media/clients/acer.png', w: 284, h: 69 },
+    { name: "SRM Prime Hospital, Ramapuram", src: '/media/clients/srm-prime-hospital.png', w: 164, h: 46, mono: true },
+    { name: "Thyrocare", src: '/media/clients/thyrocare.png', w: 124, h: 41, mono: true },
+    { name: "Trichy SRM Medical College Hospital & Research Centre", src: '/media/clients/trichy-srm-medical-college.png', w: 252, h: 96 },
+    { name: "Daewoo", src: '/media/clients/daewoo.png', w: 360, h: 57 },
+    { name: "SSN School of Advanced Career Education", src: '/media/clients/ssn-sace.png', w: 275, h: 96, mono: true },
+    { name: "VELS", src: '/media/clients/vels.png', w: 91, h: 96 },
+    { name: "SRM TRP Engineering College", src: '/media/clients/srm-trp-engineering.png', w: 218, h: 59 },
+    { name: "Aatral", src: '/media/clients/aatral.png', w: 76, h: 96 },
+    { name: "SRM Trichy College of Nursing", src: '/media/clients/srm-trichy-nursing.png', w: 172, h: 56 },
+    { name: "Dr. Arumugam's Chennai Ortho", src: '/media/clients/chennai-ortho.png', w: 264, h: 96, mono: true },
+    { name: "Sree Akshayam", src: '/media/clients/sree-akshayam.png', w: 220, h: 77 },
+    { name: "Nightingale Matriculation Higher Secondary School", src: '/media/clients/nightingale-school.png', w: 82, h: 96 },
+    { name: "eBikeGo", src: '/media/clients/ebikego.png', w: 360, h: 88 },
+  ] as { name: string; src: string; w: number; h: number; mono?: boolean }[],
 } as const
 
 export const model = {
@@ -393,7 +410,7 @@ export const results = {
 export const voiceCta = {
   label: 'Voice AI · try it',
   headline: 'Ringing ≠ revenue. Answering does.',
-  lead: 'Calls answered every time, so nothing rings out and nothing goes next door. Tap the mic to hear a spoken enquiry become a booked visit.',
+  lead: 'Every call answered, day or night, so nothing rings out and nothing goes next door.',
   cta: 'Put Voice AI on your calls',
   secondary: 'See the Truliv result',
 } as const

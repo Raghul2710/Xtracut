@@ -6,6 +6,7 @@ import { HeroMedia, type HeroMediaSource } from '@/components/brand/HeroMedia'
 import { usePrefersReducedMotion } from '@/components/brand/hooks'
 import { useScrollScrub } from '@/components/brand/useScrollScrub'
 import { LandWords, WORD_STEP } from '@/components/brand/text'
+import { HERO_CARDS } from '@/components/brand/HeroCards'
 import { hero } from '@/content/site'
 
 const EASE = [0.2, 0.7, 0.2, 1] as const
@@ -89,10 +90,12 @@ export function Hero() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_40%,rgba(0,0,0,0.5)_64%,rgba(0,0,0,0.9)_86%,#000_100%)]" />
         <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[42%] bg-[linear-gradient(to_right,rgba(0,0,0,0.45),transparent)] lg:block" />
 
-        {/* floating tags (desktop, first beat only) */}
+        {/* floating tags + their UI cards (desktop, first beat only) */}
         {!reduced && (
           <motion.ul aria-hidden style={{ opacity: chipsO }} className="pointer-events-none absolute inset-0 hidden md:block">
-            {hero.chips.slice(0, 4).map((c, i) => (
+            {hero.chips.slice(0, 4).map((c, i) => {
+              const Card = HERO_CARDS[i]
+              return (
               <motion.li
                 key={c}
                 className="absolute"
@@ -107,8 +110,13 @@ export function Hero() {
                   </span>
                   {c}
                 </span>
+                {/* the card hangs under its chip; right-side cards align to the chip's right edge */}
+                <div className={i % 2 === 1 ? 'absolute right-0 top-full mt-3 hidden lg:block' : 'absolute left-0 top-full mt-3 hidden lg:block'}>
+                  <Card delay={1.2 + i * 0.15} />
+                </div>
               </motion.li>
-            ))}
+              )
+            })}
           </motion.ul>
         )}
 

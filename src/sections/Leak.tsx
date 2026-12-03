@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { useInView, useScroll, useTransform } from 'motion/react'
+import { useRef, type PointerEvent } from 'react'
+import { motion, useInView, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
 import { ButtonLink, SectionLabel, SourceLine } from '@/components/brand'
 import { FrameSequence } from '@/components/brand/FrameSequence'
 import { Heading, Reveal, useIsDesktop, usePrefersReducedMotion } from '@/components/brand/motion'
@@ -67,24 +67,91 @@ export function Leak() {
       </div>
 
       {/* the line + the fix, paired with a number (BB p22) */}
-      <div className="shell grid grid-cols-4 items-end gap-x-5 gap-y-10 pb-[var(--section-y)] pt-10 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-10 lg:pt-6">
+      <div className="shell grid grid-cols-4 items-center gap-x-5 gap-y-8 pb-14 pt-8 md:pb-16 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-10 lg:pt-4">
         <Heading as="p" className="col-span-4 text-[clamp(44px,6vw,88px)] font-semibold leading-[0.95] tracking-[-0.045em] md:col-span-8 lg:col-span-6">
           {leak.line}
         </Heading>
-        <Reveal className="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-8" delay={0.1}>
-          <div className="card bg-ink-3 p-6 md:p-8">
-            <SectionLabel className="text-white/60">The fix, with a number</SectionLabel>
-            <p className="mt-4 flex flex-wrap items-baseline gap-x-4">
-              <span className="text-[clamp(56px,6vw,88px)] font-semibold leading-none tracking-[-0.05em] text-orange">{leak.fix.number}</span>
-              <span className="t-h3 max-w-[16ch] text-white/85">{leak.fix.text}</span>
-            </p>
-            <SourceLine className="text-white/55">{leak.fix.source}</SourceLine>
-            <ButtonLink href="#stages" variant="secondary" className="mt-6">
-              How we plug it
-            </ButtonLink>
-          </div>
+        <Reveal className="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8" delay={0.1}>
+          <FixCard reduced={reduced} />
         </Reveal>
       </div>
     </section>
+  )
+}
+
+/*
+ * The fix card: frosted glass over a soft cobalt + orange glow.
+ * Hover: lifts and tilts toward the pointer, a light spot follows the cursor, the rim and the glow brighten.
+ * Pointer position is written to motion values (no React re-renders); reduced motion keeps it still.
+ */
+function FixCard({ reduced }: { reduced: boolean }) {
+  const mx = useMotionValue(0.5)
+  const my = useMotionValue(0.5)
+  const hover = useMotionValue(0)
+  const SPRING = { stiffness: 220, damping: 22, mass: 0.6 }
+  const sx = useSpring(mx, SPRING)
+  const sy = useSpring(my, SPRING)
+  const h = useSpring(hover, { stiffness: 260, damping: 26 })
+  const rotateX = useTransform(() => (0.5 - sy.get()) * 7 * h.get())
+  const rotateY = useTransform(() => (sx.get() - 0.5) * 9 * h.get())
+  const lift = useTransform(h, [0, 1], [0, -6])
+  const spotX = useTransform(sx, (v) => `${v * 100}%`)
+  const spotY = useTransform(sy, (v) => `${v * 100}%`)
+  const spot = useMotionTemplate`radial-gradient(420px circle at ${spotX} ${spotY}, rgba(255,255,255,0.14), transparent 60%)`
+  const rim = useMotionTemplate`radial-gradient(260px circle at ${spotX} ${spotY}, rgba(255,255,255,0.55), transparent 70%)`
+  const spotO = useTransform(h, [0, 1], [0, 1])
+
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduced || e.pointerType === 'touch') return
+    const r = e.currentTarget.getBoundingClientRect()
+    mx.set((e.clientX - r.left) / r.width)
+    my.set((e.clientY - r.top) / r.height)
+  }
+  const enter = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduced || e.pointerType === 'touch') return
+    hover.set(1)
+  }
+  const leave = () => {
+    hover.set(0)
+    mx.set(0.5)
+    my.set(0.5)
+  }
+
+  return (
+    <div className="relative [perspective:1100px]">
+      <motion.div
+        onPointerMove={move}
+        onPointerEnter={enter}
+        onPointerLeave={leave}
+        style={reduced ? undefined : { rotateX, rotateY, y: lift, transformStyle: 'preserve-3d' }}
+        className="group card relative overflow-hidden border border-white/12 bg-white/[0.045] p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.12)] backdrop-blur-2xl backdrop-saturate-150 md:p-8"
+      >
+        {/* glass sheen + cursor light */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(140deg,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.02)_38%,transparent_60%)]" />
+        {!reduced && <motion.div aria-hidden style={{ background: spot, opacity: spotO }} className="pointer-events-none absolute inset-0" />}
+        {/* rim light: a 1px border lit where the cursor is */}
+        {!reduced && (
+          <motion.div
+            aria-hidden
+            style={{ background: rim, opacity: spotO }}
+            className="pointer-events-none absolute inset-0 rounded-[inherit] p-px [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
+          />
+        )}
+
+        <div className="relative">
+          <SectionLabel className="text-white/60">The fix, with a number</SectionLabel>
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-4">
+            <span className="text-[clamp(56px,6vw,88px)] font-semibold leading-none tracking-[-0.05em] text-orange">
+              {leak.fix.number}
+            </span>
+            <span className="t-h3 max-w-[16ch] text-white/85">{leak.fix.text}</span>
+          </p>
+          <SourceLine className="text-white/55">{leak.fix.source}</SourceLine>
+          <ButtonLink href="#stages" variant="secondary" className="mt-6 backdrop-blur-md">
+            How we plug it
+          </ButtonLink>
+        </div>
+      </motion.div>
+    </div>
   )
 }

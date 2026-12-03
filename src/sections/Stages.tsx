@@ -48,7 +48,7 @@ export function Stages() {
       />
 
       {/* the line: lifts, blurs and fades as the first card comes up */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pb-[6svh] text-center text-white">
+      <div className="pointer-events-none absolute inset-0 flex items-start justify-center px-5 pt-[calc(var(--header-h)+5svh)] text-center text-white">
         <div
           style={{
             opacity: 'clamp(0, 1 - (var(--p) - 0.01) * 11, 1)',
