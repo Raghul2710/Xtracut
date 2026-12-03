@@ -13,9 +13,9 @@ export const LEGACY = 'https://xtracut.com'
 
 export const nav = [
   { label: 'The model', href: '#model' },
+  { label: 'Results', href: '#results' },
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'Work', href: '#work' },
-  { label: 'Results', href: '#results' },
   { label: 'About', href: '#about' },
 ] as const
 

@@ -31,9 +31,10 @@ export function Accountability() {
   }
 
   return (
-    <section id="industries" data-theme="light" aria-labelledby="ind-title" className="section-y bg-paper text-ink">
+    // follows Results, which is paper too, so a full top pad would double the gap between them
+    <section id="industries" data-theme="light" aria-labelledby="ind-title" className="bg-paper pb-[var(--section-y)] pt-[calc(var(--section-y)*0.35)] text-ink">
       <div className="shell grid grid-cols-4 gap-x-5 gap-y-12 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-10">
-        {/* the five reasons now live in the Reasons deck (sections/Reasons.tsx) just above */}
+        {/* the five reasons live in the Reasons deck (sections/Reasons.tsx), further down the page */}
 
         {/* sectors: a dark, highlighted card on the paper page. A beam runs its edge (Magic UI Border Beam),
             the active industry is marked by a sliding highlight (Motion shared layout) and the list steps itself

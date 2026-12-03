@@ -14,7 +14,8 @@ import { Footer } from '@/sections/Footer'
 
 /**
  * Everything after the hero + intro. Loaded as its own chunk so GSAP and section code stay off the critical path.
- * Rhythm: paper → dark → paper → dark → paper → dark → paper → dark → paper (footer).
+ * Ordered by the questions a visitor asks (UX strategy deck, Dec 2026): how do you get paid → why am I losing
+ * revenue → prove it → is it for a business like mine → what will you do → show me → why trust you → how do I start.
  */
 export default function BelowFold() {
   // honour a deep link (e.g. /#contact) once the target exists
@@ -29,14 +30,14 @@ export default function BelowFold() {
     <>
       <Model />
       <Leak />
+      <Results />
+      <Accountability />
       <Stages />
       <Services />
       <Work />
-      <Results />
       <VoiceCta />
       <Manifesto />
       <Reasons />
-      <Accountability />
       <EnquiryForm />
     </>
   )

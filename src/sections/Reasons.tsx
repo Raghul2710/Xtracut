@@ -5,7 +5,7 @@ import { why } from '@/content/site'
  * "Why Xtracut" — the five reasons to believe (Brand Book p5) dealt as a deck.
  * Uses the client-supplied StepStack (components/ui/step-stack.tsx) in Xtracut colours: paper cards with a cobalt
  * numeral and progress track, filling with cobalt as they rise, on a black band under the marquee
- * "Opinions welcome. Baselines required.", fading at the foot into the paper section below.
+ * "Opinions welcome. Baselines required."
  */
 
 const ITEMS = why.cards
@@ -51,12 +51,13 @@ export function Reasons() {
       radius={20}
       marqueeClassName="text-[clamp(4.5rem,11vw,11rem)] font-light leading-none tracking-[-0.045em] text-white/90"
     >
-      {/* black band with a low cobalt light under the deck, and a foot fading to paper */}
+      {/* black band with a low cobalt light under the deck. The contact section below is ink, so near the end the
+          light sinks into a foot of ink and the two sections meet without a seam */}
       <div className="absolute inset-0 bg-ink" />
       <div className="absolute inset-x-[-20%] bottom-0 h-[70svh] bg-[radial-gradient(50%_60%_at_50%_100%,rgba(30,64,255,0.45),rgba(30,64,255,0.12)_50%,transparent_80%)]" />
       <div
-        className="absolute inset-x-0 bottom-0 h-[18svh] bg-[linear-gradient(180deg,rgba(246,245,241,0)_0%,rgba(246,245,241,0.5)_60%,#F6F5F1_100%)]"
-        style={{ opacity: 'clamp(0, (var(--p) - 0.88) * 9, 1)' }}
+        className="absolute inset-x-0 bottom-0 h-[24svh] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.6)_55%,#000_100%)]"
+        style={{ opacity: 'clamp(0, (var(--p) - 0.85) * 8, 1)' }}
       />
       {/* section heading for the outline; the label is also shown small in the top corner */}
       <h2 id="why-title" className="sr-only">

@@ -162,7 +162,7 @@ function Snehalayaa() {
   )
 }
 
-/* Truliv — the result; the live Voice AI demo now has its own band right below (sections/VoiceCta.tsx) */
+/* Truliv — the result; the live Voice AI demo has its own band further down (sections/VoiceCta.tsx) */
 function Truliv() {
   const t = results.truliv
   return (
