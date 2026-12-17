@@ -274,6 +274,45 @@ export const services: Service[] = [
   },
 ]
 
+// Clients shown under each service in the Capabilities section (sections/ServicesNew.tsx, /newhome).
+// Only links we can stand behind ship: SRM IST (performance, the +42% closure report), the portfolio's website builds,
+// and Truliv (Chat and Voice AI, Brand Book p.25). Entries marked sample are placeholders from the logo rail and show in
+// dev builds only, until Xtracut confirms who used what. A service with no confirmed clients falls back to the whole rail.
+// Clients without a logo file render as a wordmark (name in type) until artwork is supplied.
+export type ServiceClient = { name: string; logo?: string; sample?: boolean }
+const L = (name: string, file: string, sample = false): ServiceClient => ({ name, logo: '/media/clients/' + file, sample })
+export const serviceClients: Record<string, ServiceClient[]> = {
+  performance: [
+    L('SRM Institute of Science and Technology, Tiruchirappalli', 'srm-ist-trichy.png'),
+    L('Apollo Hospitals', 'apollo-hospitals.png', true),
+    L('Thyrocare', 'thyrocare.png', true),
+    L('VELS', 'vels.png', true),
+    L('eBikeGo', 'ebikego.png', true),
+  ],
+  seo: [L('Acer', 'acer.png', true), L('Daewoo', 'daewoo.png', true), L('Sree Akshayam', 'sree-akshayam.png', true), L('Aatral', 'aatral.png', true)],
+  web: [{ name: 'Rohini Silver Screens' }, { name: 'SB Cinemas' }, { name: 'Proscans Diagnostics' }, { name: 'Susee Homes' }, { name: 'Modern Villa' }],
+  crm: [L('SRM Prime Hospital, Ramapuram', 'srm-prime-hospital.png', true), L('SSN School of Advanced Career Education', 'ssn-sace.png', true), L('SRM TRP Engineering College', 'srm-trp-engineering.png', true), L('Nightingale Matriculation Higher Secondary School', 'nightingale-school.png', true)],
+  chat: [{ name: 'Truliv' }, L('SRM Trichy College of Nursing', 'srm-trichy-nursing.png', true), L("Dr. Arumugam's Chennai Ortho", 'chennai-ortho.png', true), L('Trichy SRM Medical College Hospital & Research Centre', 'trichy-srm-medical-college.png', true)],
+  voice: [{ name: 'Truliv' }, L('Apollo Hospitals', 'apollo-hospitals.png', true), L('SRM Prime Hospital, Ramapuram', 'srm-prime-hospital.png', true), L('Thyrocare', 'thyrocare.png', true)],
+  automation: [L('eBikeGo', 'ebikego.png', true), L('Sree Akshayam', 'sree-akshayam.png', true), L('VELS', 'vels.png', true), L('Aatral', 'aatral.png', true)],
+  analytics: [L('SRM Institute of Science and Technology, Tiruchirappalli', 'srm-ist-trichy.png', true), L('Acer', 'acer.png', true), L('Daewoo', 'daewoo.png', true), L('SSN School of Advanced Career Education', 'ssn-sace.png', true)],
+}
+
+// /newhome (redesign preview): each service with its own still life (public/media/services, regenerated 17 Dec 2026 to show
+// what each line of copy says, cobalt ground with orange accents, object on the right) and copy cut to two lines on desktop.
+// The live home keeps `services` as it is.
+const serviceUpdates: Record<string, Pick<Service, 'body' | 'media'>> = {
+  performance: { body: 'Measurable marketing that fills your inbox with enquiries, reported against your locked baseline.', media: { src: '/media/services/performance.jpg', alt: 'A white inbox tray piled high with orange envelopes, more still falling in, on cobalt', position: '70% 50%' } },
+  seo: { body: 'Search visibility built around the enquiries that turn into revenue, not traffic for its own sake.', media: { src: '/media/services/seo.jpg', alt: 'A brass magnifying glass over a scatter of white pebbles, picking out the one orange pebble, on cobalt', position: '72% 50%' } },
+  web: { body: 'Sites that look right, work perfectly and turn the traffic you already pay for into enquiries.', media: { src: '/media/services/web.jpg', alt: 'A white ceramic browser window on cobalt: white spheres stream in, orange envelopes fly out', position: '68% 50%' } },
+  crm: { body: 'Every enquiry lands in one CRM, with an owner and a next step, inside your own stack.', media: { src: '/media/services/crm.jpg', alt: 'A white rotary card file on cobalt with orange envelopes landing in it', position: '70% 50%' } },
+  chat: { body: 'Instant, on-brand answers on web and messaging, handing qualified enquiries to your team.', media: { src: '/media/services/chat.jpg', alt: 'A white phone on cobalt with speech bubbles rising from its screen, the top one orange', position: '70% 50%' } },
+  voice: { body: 'Calls answered every time. Ringing ≠ revenue, so nothing rings out and nothing goes next door.', media: { src: '/media/services/voice.jpg', alt: 'A white headset on cobalt with an orange microphone sending out sound waves', position: '68% 50%' } },
+  automation: { body: 'Follow-ups that run themselves, so speed-to-lead stops depending on who is at the desk.', media: { src: '/media/services/automation.jpg', alt: 'A white conveyor belt carrying orange envelopes forward by itself, a stopwatch beside it, on cobalt', position: '68% 50%' } },
+  analytics: { body: 'One team, one dashboard, one number: collected revenue above the baseline.', media: { src: '/media/services/analytics.jpg', alt: 'A white gauge on cobalt with its orange needle pushed into the top orange zone', position: '70% 50%' } },
+}
+export const newServices: Service[] = services.map((s) => ({ ...s, ...serviceUpdates[s.id] }))
+
 export type Project = {
   slug: string
   client: string

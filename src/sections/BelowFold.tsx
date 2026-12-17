@@ -3,6 +3,7 @@ import { Model } from '@/sections/Model'
 import { Leak } from '@/sections/Leak'
 import { Stages } from '@/sections/Stages'
 import { Services } from '@/sections/Services'
+import { ServicesNew } from '@/sections/ServicesNew'
 import { Work } from '@/sections/Work'
 import { Results } from '@/sections/Results'
 import { VoiceCta } from '@/sections/VoiceCta'
@@ -10,6 +11,7 @@ import { Manifesto } from '@/sections/Manifesto'
 import { Reasons } from '@/sections/Reasons'
 import { Accountability } from '@/sections/Accountability'
 import { Stories } from '@/sections/Stories'
+import { StoriesNew } from '@/sections/StoriesNew'
 import { EnquiryForm } from '@/sections/EnquiryForm'
 import { Footer } from '@/sections/Footer'
 
@@ -24,7 +26,12 @@ import { Footer } from '@/sections/Footer'
  *   → show me it working (Voice AI) → why not just another agency (Manifesto) → why trust you (Reasons)
  *   → how do I start (Contact).
  */
+/** /newhome previews the redesigned Capabilities (split-loaf picker) and Client stories (brand-colour cards); every
+ *  other path shows the live versions. Everything else on the page is shared. */
+const isNewHome = () => typeof window !== 'undefined' && /^\/newhome\/?$/.test(window.location.pathname)
+
 export default function BelowFold() {
+  const preview = isNewHome()
   // honour a deep link (e.g. /#contact) once the target exists
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1))
@@ -40,9 +47,9 @@ export default function BelowFold() {
       <Results />
       <Accountability />
       <Stages />
-      <Services />
+      {preview ? <ServicesNew /> : <Services />}
       <Work />
-      <Stories />
+      {preview ? <StoriesNew /> : <Stories />}
       <VoiceCta />
       <Manifesto />
       <Reasons />

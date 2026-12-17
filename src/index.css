@@ -177,6 +177,12 @@ body {
   .bd-dot { animation: none; opacity: 1; }
 }
 
+/* Services autoplay: the bar fills over one service's turn; its animationend moves to the next (sections/Services.tsx) */
+@keyframes svc-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* hide scrollbar on native rails but keep them scrollable */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

@@ -93,6 +93,30 @@
       "file": "src/components/ui/scroll-based-velocity.tsx",
       "usedIn": "src/sections/Stories.tsx",
       "selector": "#stories giant background line"
+    },
+    {
+      "recipeId": "motion-react-spring-layout",
+      "file": "motion/react (motion.div / motion.button animate + spring)",
+      "usedIn": "src/sections/Services.tsx",
+      "selector": "#capabilities [role=tablist]",
+      "notes": "Loaf cut by stage: whole loaf settles in on view, knife lines scaleY down each cut (staggered), then stage chunks and slices spring apart via animated margins; active slice lifts and turns orange (mix-blend-color overlay). Service picture swaps with a clip-path wipe. Reduced motion: starts split, no autoplay.",
+      "addedOn": "2026-12-17"
+    },
+    {
+      "recipeId": "magicui-docs-components-marquee",
+      "file": "src/components/ui/marquee.tsx",
+      "usedIn": "src/sections/Services.tsx",
+      "selector": "#capabilities .p-0 (client rail)",
+      "notes": "Per-service client logo rail (serviceClients in content/site.ts); wordmarks when no logo file; sample entries dev-only; falls back to the full client rail.",
+      "addedOn": "2026-12-17"
+    },
+    {
+      "recipeId": "magicui-docs-components-text-animate",
+      "file": "src/components/ui/text-animate.tsx",
+      "usedIn": "src/sections/Services.tsx",
+      "selector": "#capabilities h3",
+      "notes": "Service name blurInUp by word on each change.",
+      "addedOn": "2026-12-17"
     }
   ],
   "deviationsFromClientBrief": [
