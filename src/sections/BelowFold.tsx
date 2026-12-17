@@ -4,6 +4,7 @@ import { Leak } from '@/sections/Leak'
 import { Stages } from '@/sections/Stages'
 import { Services } from '@/sections/Services'
 import { ServicesNew } from '@/sections/ServicesNew'
+import { ServicesReveal } from '@/sections/ServicesReveal'
 import { Work } from '@/sections/Work'
 import { Results } from '@/sections/Results'
 import { VoiceCta } from '@/sections/VoiceCta'
@@ -28,10 +29,15 @@ import { Footer } from '@/sections/Footer'
  */
 /** /newhome previews the redesigned Capabilities (split-loaf picker) and Client stories (brand-colour cards); every
  *  other path shows the live versions. Everything else on the page is shared. */
-const isNewHome = () => typeof window !== 'undefined' && /^\/newhome\/?$/.test(window.location.pathname)
+// /newhome-2: option 2 of Capabilities, the full-screen loaf that reveals one service per slice
+const previewOf = () => {
+  if (typeof window === 'undefined') return null
+  const m = window.location.pathname.match(/^\/newhome(-2)?\/?$/)
+  return m ? (m[1] ? 2 : 1) : null
+}
 
 export default function BelowFold() {
-  const preview = isNewHome()
+  const preview = previewOf()
   // honour a deep link (e.g. /#contact) once the target exists
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1))
@@ -42,12 +48,12 @@ export default function BelowFold() {
 
   return (
     <>
-      <Model />
+      <Model film={!!preview} />
       <Leak />
       <Results />
       <Accountability />
       <Stages />
-      {preview ? <ServicesNew /> : <Services />}
+      {preview === 2 ? <ServicesReveal /> : preview === 1 ? <ServicesNew /> : <Services />}
       <Work />
       {preview ? <StoriesNew /> : <Stories />}
       <VoiceCta />

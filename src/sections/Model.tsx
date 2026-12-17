@@ -5,8 +5,10 @@ import { SectionLabel } from '@/components/brand'
 import { AntiMetalButton } from '@/components/ui/anti-metal-button'
 import { Heading, Reveal, useIsTablet, usePrefersReducedMotion } from '@/components/brand/motion'
 import { model } from '@/content/site'
+import { ExtraBarFilm } from '@/components/ExtraBarFilm'
 
-export function Model() {
+/** film: the preview pages show the extra bar as a short film instead of the drawn chart */
+export function Model({ film = false }: { film?: boolean }) {
   const card = useRef<HTMLDivElement>(null)
   const inView = useInView(card, { amount: 0.45, once: true })
   const reduced = usePrefersReducedMotion()
@@ -85,11 +87,21 @@ export function Model() {
                 <p className="t-h3">The extra bar</p>
                 <p className="mt-1 text-[13px] text-white/55">Revenue before and after, against your locked baseline</p>
               </div>
-              <span className="t-label rounded-full border border-white/20 px-3 py-1.5 text-white/70">Illustrative</span>
+              {!film && <span className="t-label rounded-full border border-white/20 px-3 py-1.5 text-white/70">Illustrative</span>}
             </div>
-            <div className="mt-6">
-              <Chart p={p} live={live && !reduced} hot={hot} />
-            </div>
+            {film ? (
+              <div className="mt-4">
+                <p className="sr-only">
+                  Two equal bars, before and after, reach your locked baseline. Above the after bar sits the extra; our fee is a
+                  cut of that extra and you keep the rest.
+                </p>
+                <ExtraBarFilm reduced={reduced} />
+              </div>
+            ) : (
+              <div className="mt-6">
+                <Chart p={p} live={live && !reduced} hot={hot} />
+              </div>
+            )}
             {/* small screens: annotations as readable HTML instead of tiny SVG text */}
             <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-[13px] md:hidden">
               <li className="flex items-center gap-2"><span aria-hidden className="size-3 rounded-sm bg-white" />Locked baseline</li>

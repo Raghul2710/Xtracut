@@ -24,7 +24,7 @@
       ]
     },
     {
-      "source": "/newhome(/?)",
+      "source": "/newhome(-2)?(/?)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -40,6 +40,14 @@
     },
     {
       "source": "/newhome/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/newhome-2",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/newhome-2/",
       "destination": "/index.html"
     }
   ]
