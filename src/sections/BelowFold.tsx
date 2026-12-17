@@ -27,17 +27,21 @@ import { Footer } from '@/sections/Footer'
  *   → show me it working (Voice AI) → why not just another agency (Manifesto) → why trust you (Reasons)
  *   → how do I start (Contact).
  */
-/** /newhome previews the redesigned Capabilities (split-loaf picker) and Client stories (brand-colour cards); every
- *  other path shows the live versions. Everything else on the page is shared. */
-// /newhome-2: option 2 of Capabilities, the full-screen loaf that reveals one service per slice
-const previewOf = () => {
-  if (typeof window === 'undefined') return null
-  const m = window.location.pathname.match(/^\/newhome(-2)?\/?$/)
-  return m ? (m[1] ? 2 : 1) : null
+/**
+ * Which version of the page this path shows. Everything not listed here is shared.
+ *   /           the home: full-screen loaf reveal (Capabilities), brand-colour Client stories, extra-bar film
+ *   /newhome    option 1: split-loaf picker instead of the full-screen loaf
+ *   /newhome-2  the previous home (tabbed Capabilities, original Client stories, drawn extra-bar chart), kept to compare
+ */
+type Variant = 'home' | 'option1' | 'previous'
+const variantOf = (): Variant => {
+  if (typeof window === 'undefined') return 'home'
+  const p = window.location.pathname.replace(/\/+$/, '')
+  return p === '/newhome' ? 'option1' : p === '/newhome-2' ? 'previous' : 'home'
 }
 
 export default function BelowFold() {
-  const preview = previewOf()
+  const variant = variantOf()
   // honour a deep link (e.g. /#contact) once the target exists
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1))
@@ -48,14 +52,14 @@ export default function BelowFold() {
 
   return (
     <>
-      <Model film={!!preview} />
+      <Model film={variant !== 'previous'} />
       <Leak />
       <Results />
       <Accountability />
       <Stages />
-      {preview === 2 ? <ServicesReveal /> : preview === 1 ? <ServicesNew /> : <Services />}
+      {variant === 'home' ? <ServicesReveal /> : variant === 'option1' ? <ServicesNew /> : <Services />}
       <Work />
-      {preview ? <StoriesNew /> : <Stories />}
+      {variant === 'previous' ? <Stories /> : <StoriesNew />}
       <VoiceCta />
       <Manifesto />
       <Reasons />
