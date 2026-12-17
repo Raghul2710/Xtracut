@@ -28,9 +28,9 @@ export function Model({ film = false }: { film?: boolean }) {
   return (
     <section id="model" data-theme="light" aria-labelledby="model-title" className="section-y bg-paper text-ink">
       <div className="shell grid grid-cols-4 items-center gap-x-5 gap-y-14 md:grid-cols-8 lg:grid-cols-12 lg:gap-x-10">
-        <div className="col-span-4 md:col-span-8 lg:col-span-5">
+        <div className="col-span-4 md:col-span-8 lg:col-span-6">
           <SectionLabel className="text-label">How we get paid</SectionLabel>
-          <Heading id="model-title" className="t-display mt-5 max-w-[16ch]">
+          <Heading id="model-title" className="t-display mt-5 max-w-[16ch] text-balance">
             You keep the base. We take a slice.
           </Heading>
           <p className="t-lead mt-5 max-w-[32rem] text-body">
@@ -43,7 +43,7 @@ export function Model({ film = false }: { film?: boolean }) {
                 <span className="t-label pt-1 text-label">{s.n}</span>
                 <div>
                   <h3 className="t-h3">{s.title}</h3>
-                  <p className="mt-1 text-[15px] text-body">{s.body}</p>
+                  <p className="mt-1 text-[15px] text-body xl:text-nowrap">{s.body}</p>
                 </div>
               </div>
             ))}
@@ -67,7 +67,7 @@ export function Model({ film = false }: { film?: boolean }) {
           </div>
         </div>
 
-        <div className="col-span-4 md:col-span-8 lg:col-span-7">
+        <div className="col-span-4 md:col-span-8 lg:col-span-6">
           <div
             ref={card}
             onPointerEnter={() => setHot(true)}
