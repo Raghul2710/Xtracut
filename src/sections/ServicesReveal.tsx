@@ -154,7 +154,7 @@ export function ServicesReveal() {
           <motion.div
             layout="position"
             transition={{ duration: reduce ? 0 : 0.9, ease: SLOW }}
-            className={cn('flex w-full flex-col items-center', open ? 'flex-none pt-10 lg:pt-14' : 'flex-1 justify-center py-10')}
+            className={cn('flex w-full flex-col items-center', open ? 'flex-none pt-10 lg:pt-14' : 'flex-1 justify-center pb-10 pt-14 lg:pt-20')}
           >
             <motion.div
               ref={loafRef}
